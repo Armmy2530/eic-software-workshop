@@ -29,3 +29,19 @@ Theme ของวันนี้คือ "Day 1 Developing Walkie" — เร�
 ---
 src: ./slides/01-setup.md
 ---
+
+---
+src: ./slides/02-filesystem-nav.md
+---
+
+---
+src: ./slides/03-search-perms-env.md
+---
+
+---
+src: ./slides/04-herdr-robot-connect.md
+---
+
+---
+src: ./slides/05-tools-tour.md
+---
