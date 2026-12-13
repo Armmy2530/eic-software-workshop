@@ -144,14 +144,8 @@ ssh walkie@<robot-ip>
 </div>
 </div>
 
-<div class="mt-6 flex justify-center">
-
-```mermaid
-flowchart LR
-  L["Your Laptop (WSL2 / Ubuntu)"] -->|"ssh walkie@100.x.y.z"| N["Wi-Fi LAN / Tailscale"]
-  N --> W["Walkie PC (Ubuntu 24.04 · RTX 5090)"]
-```
-
+<div class="mt-6">
+  <img src="/images/ssh-flow.svg" class="w-full h-auto mx-auto" alt="Laptop to Walkie SSH flow" />
 </div>
 
 <!--
