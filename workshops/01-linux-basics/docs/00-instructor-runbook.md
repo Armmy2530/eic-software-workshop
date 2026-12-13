@@ -30,7 +30,8 @@ Share [the WSL2 Ubuntu 24.04 Setup Guide](../../../docs/setup/wsl2-ubuntu-24.04.
 ## Before Starting (14:00–14:10 Break Prep)
 
 1. Open Windows Terminal / Linux terminal at 150%+ font size so the back row can read it cleanly.
-2. Upload [setup_walkie_ws.sh](../sandbox/setup_walkie_ws.sh) to the team Discord channel (and keep a copy on a USB stick) so attendees can unpack `~/walkie_ws` without cloning the repo.
+2. Replace `<REPO_URL>` in [slides/01-setup.md](../slides/01-setup.md) and [01-setup-clinic.md](01-setup-clinic.md) with your actual GitHub clone URL before presenting.
+3. Have a hotspot or USB stick ready with [setup_walkie_ws.sh](../sandbox/setup_walkie_ws.sh) in case campus Wi-Fi blocks `git clone`.
 
 ## Run-Over Cut List (If Behind Schedule)
 
