@@ -31,24 +31,12 @@ Release:        24.04
 Codename:       noble
 ```
 
-### Step 2: Check `git` and clone the workshop repo
+### Step 2: Initialize `~/walkie_ws`
+
+Share `setup_walkie_ws.sh` (from `workshops/01-linux-basics/sandbox/setup_walkie_ws.sh`) in Discord/chat or via USB, then run:
 
 ```bash
-git --version
-git clone <REPO_URL> ~/eic-software-workshop
-```
-
-Expected output:
-
-```text
-git version 2.43.0
-Cloning into '/home/<you>/eic-software-workshop'...
-```
-
-### Step 3: Initialize `~/walkie_ws`
-
-```bash
-bash ~/eic-software-workshop/workshops/01-linux-basics/sandbox/setup_walkie_ws.sh
+bash setup_walkie_ws.sh
 ```
 
 Expected output:
@@ -65,7 +53,7 @@ drwxrwxr-x  2 <you> <you> 4096 ... scripts
 drwxrwxr-x  3 <you> <you> 4096 ... src
 ```
 
-*(Note: `setup_walkie_ws.sh` will NOT overwrite an existing `~/walkie_ws` unless `--force` is passed.)*
+*(Note: `setup_walkie_ws.sh` works standalone without cloning the repo, and will NOT overwrite an existing `~/walkie_ws` unless `--force` is passed.)*
 
 ---
 
@@ -73,7 +61,7 @@ drwxrwxr-x  3 <you> <you> 4096 ... src
 
 1. Open **Windows Terminal → Ubuntu 24.04** (or native Linux terminal).
 2. Run `lsb_release -a` and confirm `24.04`.
-3. Paste the `git clone` command using **`Ctrl+Shift+V`** (or right-click), then run `setup_walkie_ws.sh`.
+3. Download `setup_walkie_ws.sh` from Discord (on WSL2, Windows Downloads is at `/mnt/c/Users/<WindowsUser>/Downloads/setup_walkie_ws.sh`) and run `bash ...setup_walkie_ws.sh`.
 4. **If your laptop is still downloading/rebooting after 3 minutes:** pair with the person next to you so you don't miss Segment 2 while a TA helps finish your WSL install.
 
 ---
@@ -83,7 +71,7 @@ drwxrwxr-x  3 <you> <you> 4096 ... src
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
 | `Ctrl+V` prints `^V` in terminal | Standard terminal uses `Ctrl+Shift+V` | Use `Ctrl+Shift+V` or right-click to paste. |
-| `git: command not found` | Minimal distro without `git` | Run `sudo apt update && sudo apt install -y git`. |
+| `bash: setup_walkie_ws.sh: No such file or directory` | File is in Windows Downloads folder | Run `bash /mnt/c/Users/*/Downloads/setup_walkie_ws.sh` (or copy it to `~`). |
 | `wsl --install -d Ubuntu-24.04` stuck at `0.0%` | Store/CDN stall | Cancel and run `wsl --install --web-download -d Ubuntu-24.04` in Admin PowerShell. |
 | BIOS / Virtualization error (`VT-x` / `SVM` disabled) | Hardware virtualization disabled in firmware | Reboot to BIOS, enable Intel VT-x / AMD SVM, or pair up for the session. |
 | Typed password doesn't show stars (`***`) | Standard Linux security behavior | Type password blindly and press `Enter`. |

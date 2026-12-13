@@ -127,27 +127,31 @@ layout: default
 
 How your laptop talks to Walkie (`Ubuntu 24.04 + RTX 5090`):
 
-<div class="grid grid-cols-12 gap-10 items-center mt-4">
-<div class="col-span-6 space-y-3">
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-6">
 
 ```bash {1,2}
 ip a
 ssh walkie@<robot-ip>
 ```
 
+</div>
+<div class="col-span-6 space-y-1">
+
 - `ip a` — Inspect your IP address
-- `ssh user@host` — Open a remote terminal on Walkie
+- `ssh user@host` — Remote terminal on Walkie
 
 </div>
-<div class="col-span-6 flex justify-center">
+</div>
+
+<div class="mt-6 flex justify-center">
 
 ```mermaid
-flowchart TB
+flowchart LR
   L["Your Laptop (WSL2 / Ubuntu)"] -->|"ssh walkie@100.x.y.z"| N["Wi-Fi LAN / Tailscale"]
-  N --> W["Walkie Onboard PC (Ubuntu 24.04 · RTX 5090)"]
+  N --> W["Walkie PC (Ubuntu 24.04 · RTX 5090)"]
 ```
 
-</div>
 </div>
 
 <!--

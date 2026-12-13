@@ -63,14 +63,12 @@ layout: default
 
 # Verify & Unpack `~/walkie_ws`
 
-Run in **Ubuntu 24.04** terminal:
+Run in **Ubuntu 24.04** terminal (using `setup_walkie_ws.sh` shared in Discord):
 
-```bash {1,3,5}
+```bash {1,3}
 lsb_release -a
 
-git clone <REPO_URL> ~/eic-software-workshop
-cd ~/eic-software-workshop
-bash workshops/01-linux-basics/sandbox/setup_walkie_ws.sh
+bash setup_walkie_ws.sh
 ```
 
 Expected output:

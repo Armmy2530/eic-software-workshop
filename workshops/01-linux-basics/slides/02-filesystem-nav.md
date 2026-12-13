@@ -27,15 +27,14 @@ Linux is the **kernel** — the engine, not the whole car.
 - **Apps / ROS 2:** Programs running on top
 
 </div>
-<div class="col-span-6 flex justify-center">
-
-```mermaid
-flowchart TB
-  A["Apps & ROS 2 Nodes"] --> B["Shell (bash) & System Tools"]
-  B --> C["Linux Kernel (Engine)"]
-  C --> D["Hardware: CPU · RAM · USB · GPU"]
-```
-
+<div class="col-span-6 flex flex-col gap-2 text-center text-sm font-medium">
+  <div class="p-2.5 rounded-lg bg-indigo-500/15 border border-indigo-500/40">Apps &amp; ROS 2 Nodes</div>
+  <div class="text-xs opacity-60 leading-none">↕</div>
+  <div class="p-2.5 rounded-lg bg-sky-500/15 border border-sky-500/40">Shell (<code>bash</code>) &amp; System Tools</div>
+  <div class="text-xs opacity-60 leading-none">↕</div>
+  <div class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-500/40 font-bold">Linux Kernel (Engine)</div>
+  <div class="text-xs opacity-60 leading-none">↕</div>
+  <div class="p-2.5 rounded-lg bg-slate-500/15 border border-slate-500/40">Hardware: CPU · RAM · USB · GPU</div>
 </div>
 </div>
 
