@@ -251,11 +251,11 @@ layout: default
 By **NetworkChuck** (~10 min)
 
 - Fast refresher on networking, processes, files, and handy CLI utilities beyond Day 1
-- <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank">youtube.com/watch?v=gd7BXuUQ91w</a>
+- <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank" style="border-bottom: none; text-decoration: none;" class="text-sky-600">youtube.com/watch?v=gd7BXuUQ91w</a>
 
 </div>
 <div class="col-span-7">
-  <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank" class="block">
+  <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank" style="border-bottom: none; text-decoration: none;" class="block">
     <img src="/images/yt-more-commands.jpg" class="w-full rounded-xl shadow-lg border border-slate-500/30" alt="60 Linux Commands you NEED to know (in 10 minutes) - NetworkChuck" />
   </a>
 </div>
