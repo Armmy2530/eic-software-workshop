@@ -1,0 +1,63 @@
+<svg viewBox="0 0 620 408" width="620" height="408" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <defs>
+    <marker id="fs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="fs-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Connectors: / -> /etc, /home, /usr -->
+  <path d="M 310 54 L 310 74 L 105 74 L 105 92" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fs-arrow)"/>
+  <path d="M 310 54 L 310 92" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fs-arrow)"/>
+  <path d="M 310 54 L 310 74 L 515 74 L 515 92" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fs-arrow)"/>
+
+  <!-- Connectors: /home -> /home/you -> walkie_ws/ -->
+  <path d="M 310 140 L 310 176" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fs-arrow)"/>
+  <path d="M 310 226 L 310 262" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#fs-arrow)"/>
+
+  <!-- Connectors: walkie_ws/ -> 4 subfolders -->
+  <path d="M 310 312 L 310 332 L 82 332 L 82 348" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#fs-arrow-green)"/>
+  <path d="M 310 312 L 310 332 L 234 332 L 234 348" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#fs-arrow-green)"/>
+  <path d="M 310 312 L 310 332 L 386 332 L 386 348" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#fs-arrow-green)"/>
+  <path d="M 310 312 L 310 332 L 538 332 L 538 348" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#fs-arrow-green)"/>
+
+  <!-- Row 1: / -->
+  <rect x="230" y="8" width="160" height="46" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="310" y="37" text-anchor="middle" font-size="18px" font-weight="700" fill="#1e293b">/ (root)</text>
+
+  <!-- Row 2: /etc, /home, /usr -->
+  <rect x="20" y="96" width="170" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="105" y="124" text-anchor="middle" font-size="16px" font-weight="600" fill="#475569">/etc (configs)</text>
+
+  <rect x="225" y="96" width="170" height="44" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="310" y="124" text-anchor="middle" font-size="17px" font-weight="700" fill="#0f172a">/home</text>
+
+  <rect x="430" y="96" width="170" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="515" y="124" text-anchor="middle" font-size="16px" font-weight="600" fill="#475569">/usr (programs)</text>
+
+  <!-- Row 3: /home/you (~) -->
+  <rect x="200" y="180" width="220" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="310" y="209" text-anchor="middle" font-size="17px" font-weight="700" fill="#1e293b">/home/you (~)</text>
+
+  <!-- Row 4: walkie_ws/ -->
+  <rect x="195" y="266" width="230" height="46" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="2.2"/>
+  <text x="310" y="295" text-anchor="middle" font-size="18px" font-weight="700" fill="#065f46">walkie_ws/</text>
+
+  <!-- Row 5: subfolders -->
+  <rect x="16" y="352" width="132" height="44" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="82" y="380" text-anchor="middle" font-size="16px" font-weight="600" fill="#065f46">config/</text>
+
+  <rect x="168" y="352" width="132" height="44" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="234" y="380" text-anchor="middle" font-size="16px" font-weight="600" fill="#065f46">logs/</text>
+
+  <rect x="320" y="352" width="132" height="44" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="386" y="380" text-anchor="middle" font-size="16px" font-weight="600" fill="#065f46">scripts/</text>
+
+  <rect x="472" y="352" width="132" height="44" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <text x="538" y="380" text-anchor="middle" font-size="16px" font-weight="600" fill="#065f46">src/</text>
+</svg>

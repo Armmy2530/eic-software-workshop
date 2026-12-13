@@ -101,29 +101,16 @@ layout: default
 
 No `C:\` or `D:\` drives — **everything starts at `/`**.
 
-<div class="grid grid-cols-12 gap-8 items-center mt-4">
-<div class="col-span-5 space-y-2">
+<div class="grid grid-cols-12 gap-6 items-center mt-2">
+<div class="col-span-4 space-y-3">
 
-- `/` — Root of the entire system
+- `/` — Root of the system
 - `~` — Your home (`/home/<you>`)
 - `~/walkie_ws` — Today's robot workspace
 
 </div>
-<div class="col-span-7 flex justify-center">
-
-```mermaid
-flowchart TD
-  R["/ (root)"] --> H["/home"]
-  R --> E["/etc (configs)"]
-  R --> U["/usr (programs)"]
-  H --> Y["/home/you (~)"]
-  Y --> W["walkie_ws/"]
-  W --> C["config/"]
-  W --> L["logs/"]
-  W --> S["scripts/"]
-  W --> SRC["src/"]
-```
-
+<div class="col-span-8">
+  <img src="/images/filesystem-tree.svg" class="w-full max-h-92 object-contain mx-auto" alt="Linux Filesystem Tree" />
 </div>
 </div>
 
