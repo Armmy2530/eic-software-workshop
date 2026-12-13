@@ -19,7 +19,7 @@ Hands-on software workshops for junior members developing **Walkie** (RoboCup@Ho
 
 | ID | Title | Target Stack | Materials |
 | :--- | :--- | :--- | :--- |
-| `01` | Linux & GitHub Basics (Walkie Day 1) | Ubuntu 24.04 (WSL2 / Native), bash, `herdr` | [Workshop 01 README](workshops/01-linux-basics/README.md) · [Slides](workshops/01-linux-basics/slides.md) · [Cheat Sheet](workshops/01-linux-basics/handout/cheatsheet.md) |
+| `01` | Linux & GitHub Basics (Walkie Day 1) | Ubuntu 24.04 (WSL2 / Native), bash, `herdr` | [Workshop 01 README](workshops/01-linux-basics/README.md) · [Live Slides](https://armmy2530.github.io/eic-software-workshop/01-linux-basics/) · [Slide Source](workshops/01-linux-basics/slides.md) · [Cheat Sheet](workshops/01-linux-basics/handout/cheatsheet.md) |
 
 ## Running & Exporting Slides (Slidev)
 

@@ -1,0 +1,82 @@
+name: Deploy Slides to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build all workshop decks
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          mkdir -p dist/pages
+          {
+            echo '<!doctype html>'
+            echo '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            echo '<title>EIC Software Workshops — Slides</title>'
+            echo '<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:4rem auto;padding:0 1.25rem;color:#0f172a;line-height:1.6}h1{margin-bottom:.25rem}p{color:#475569}ul{list-style:none;padding:0;margin-top:2rem}li{margin:.75rem 0}a{display:block;padding:1rem 1.25rem;border:1px solid #cbd5e1;border-radius:10px;text-decoration:none;color:#0f172a;font-weight:600}a:hover{border-color:#0284c7;background:#f0f9ff}</style>'
+            echo '</head><body>'
+            echo '<h1>EIC Software Workshops (Walkie)</h1>'
+            echo '<p>Hosted Slidev decks for the Walkie robotics team.</p>'
+            echo '<ul>'
+          } > dist/pages/index.html
+
+          for slides in workshops/*/slides.md; do
+            dir="$(dirname "$slides")"
+            name="$(basename "$dir")"
+            [ "$name" = "_template" ] && continue
+
+            npx slidev build "$slides" \
+              --base "/${REPO_NAME}/${name}/" \
+              --router-mode hash \
+              --out "../../dist/pages/${name}"
+
+            echo "<li><a href=\"./${name}/\">${name}</a></li>" >> dist/pages/index.html
+          done
+
+          {
+            echo '</ul>'
+            echo "<p style=\"margin-top:2rem;font-size:.9rem\"><a style=\"display:inline;padding:0;border:none;color:#0284c7\" href=\"https://github.com/${{ github.repository }}\">View docs, handouts &amp; sandbox on GitHub →</a></p>"
+            echo '</body></html>'
+          } >> dist/pages/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/pages
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
