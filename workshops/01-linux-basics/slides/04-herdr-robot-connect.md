@@ -57,31 +57,50 @@ herdr --session walkie
 ```
 
 - **Mouse friendly:** Click panes & drag split borders
-- **`Ctrl+b ?`** — Show all shortcuts
-- **`Ctrl+b c`** — New tab · **`Ctrl+b q`** — Detach (stays running!)
+- **`Ctrl+b ?`** help · **`Ctrl+b c`** new tab · **`Ctrl+b q`** detach
+- Reattach anytime: `herdr --session walkie`
 
 ::right::
 
-<div class="ml-4 mt-8">
-
-Reattach anytime with:
-
-```bash
-herdr --session walkie
-```
-
-<div class="mt-4 p-3 rounded bg-slate-500/10 border border-slate-500/30 text-sm">
-<b>Server cousin:</b> <code>tmux</code> comes pre-installed on most robots/servers and uses the same <code>Ctrl+b</code> prefix idea!
-</div>
-
+<div class="ml-4 mt-2">
+  <img src="/images/herdr.png" class="rounded-lg shadow-md border border-slate-500/30" alt="herdr multi-pane terminal session" />
+  <div class="mt-2 p-2 rounded bg-slate-500/10 border border-slate-500/30 text-xs">
+    <b>Server cousin:</b> <code>tmux</code> is pre-installed on most robots (same <code>Ctrl+b</code> prefix).
+  </div>
 </div>
 
 <!--
-[Timing: 15:37:30–15:42:30 (5m demo + install/try)]
+[Timing: 15:37:30–15:41 (3.5m demo)]
 [LIVE DEMO]
 วิธีลง herdr ใช้คำสั่งบรรทัดเดียว curl แล้วรัน herdr --session walkie ได้เลย
-ข้อดีสำหรับมือใหม่คือคลิกเมาส์สลับ pane หรือลากขอบจอได้เลย ไม่ต้องจำคีย์ยากๆ
-ถ้าอยากใช้คีย์ลัด ใช้ prefix Ctrl+b เหมือน tmux เลยครับ เช่น Ctrl+b ? ดูปุ่มทั้งหมด, Ctrl+b q คือถอดตัวออกมา (detach) โดยที่โปรแกรมข้างในยังรันอยู่ แล้วพิมพ์ herdr --session walkie กลับเข้าไปใหม่ได้!
+หน้าตาจริงจะเป็นแบบนี้ครับ: มีหลาย pane และแท็บซ้ายมือ คลิกเมาส์สลับหรือลากขอบจอได้เลย
+ถ้าอยากใช้คีย์ลัด ใช้ prefix Ctrl+b เหมือน tmux เลย เช่น Ctrl+b ? ดูปุ่มทั้งหมด, Ctrl+b q คือถอดตัวออกมา (detach) โดยที่โปรแกรมข้างในยังรันอยู่ แล้วพิมพ์ herdr --session walkie กลับเข้าไปใหม่ได้!
+-->
+
+---
+layout: two-cols
+---
+
+# Easier GUI Splitters: `terminator`
+
+Don't need SSH persistence yet? Use a **GUI terminal splitter**:
+
+- **Native Ubuntu:** `sudo apt install -y terminator`
+  - `Ctrl+Shift+E` — Split right
+  - `Ctrl+Shift+O` — Split down
+- **Windows / WSL2:** **Windows Terminal** already splits with `Alt+Shift+D`!
+
+::right::
+
+<div class="ml-4 mt-4">
+  <img src="/images/terminator.png" class="rounded-lg shadow-md border border-slate-500/30" alt="Terminator GUI terminal splitter" />
+</div>
+
+<!--
+[Timing: 15:41–15:43 (2m)]
+สำหรับคนใช้ Ubuntu จริง (หรือ Dual-boot ทีหลัง) แล้วแค่อยากแบ่งหลายจอในเครื่องตัวเองแบบไม่ต้องจำ prefix Ctrl+b พี่แนะนำ terminator ครับ ลงง่ายๆ ด้วย sudo apt install terminator
+กด Ctrl+Shift+E แบ่งขวา, Ctrl+Shift+O แบ่งล่าง ส่วนใครอยู่บน Windows Terminal อยู่แล้ว กด Alt+Shift+D แบ่งจอได้เลย
+ต่างกันตรงที่ terminator ใช้สบายบนหน้าจอตัวเอง แต่ถ้าต่อ SSH เข้าหุ่น herdr/tmux จะไม่หลุดเวลา Wi-Fi ดับครับ
 -->
 
 ---

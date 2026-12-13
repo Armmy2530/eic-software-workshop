@@ -56,6 +56,7 @@ Keep this reference handy as you move into **ROS 2 Jazzy (`pixi` + RoboStack)** 
 | Command | Purpose | Example |
 | :--- | :--- | :--- |
 | `herdr --session <name>` | Open persistent multi-pane terminal (`Ctrl+b q` detach) | `herdr --session walkie` |
+| `terminator` | Easy GUI terminal splitter on Ubuntu (`Ctrl+Shift+E` / `O`) | `sudo apt install -y terminator` |
 | `ip a` | Show network interfaces & IP addresses | `ip a` |
 | `ssh <user>@<host>` | Connect to Walkie over network | `ssh walkie@walkie-robot` |
 
@@ -86,4 +87,4 @@ Modal editors separate **Normal mode** (moving/editing) from **Insert mode** (ty
 
 - [WSL2 Ubuntu 24.04 Setup](../../../docs/setup/wsl2-ubuntu-24.04.md)
 - [Dual-Boot Ubuntu 24.04 Guide](../../../docs/setup/dual-boot-ubuntu.md)
-- [`herdr`](../../../docs/tools/herdr.md) · [`tailscale`](../../../docs/tools/tailscale.md) · [`lazygit`](../../../docs/tools/lazygit.md) · [Monitoring (`nvidia-smi` / `nvtop` / `btop`)](../../../docs/tools/monitoring.md) · [Extras (`nala` / `zsh` / `vim` / `helix` / `tmux`)](../../../docs/tools/extras.md)
+- [`herdr`](../../../docs/tools/herdr.md) · [`tailscale`](../../../docs/tools/tailscale.md) · [`lazygit`](../../../docs/tools/lazygit.md) · [Monitoring (`nvidia-smi` / `nvtop` / `btop`)](../../../docs/tools/monitoring.md) · [Extras (`terminator` / `nala` / `zsh` / `vim` / `helix` / `tmux`)](../../../docs/tools/extras.md)

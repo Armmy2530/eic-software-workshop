@@ -47,4 +47,4 @@ npm run export:01   # Export PDF to exports/01-linux-basics.pdf
   - [`tailscale`](docs/tools/tailscale.md) — Remote SSH access to Walkie
   - [`lazygit`](docs/tools/lazygit.md) — Terminal Git UI
   - [Monitoring (`nvidia-smi` / `nvtop` / `btop`)](docs/tools/monitoring.md) — GPU & system resource monitors
-  - [Extras (`nala` / `zsh` / `vim` / `helix` / `tmux`)](docs/tools/extras.md) — Quality-of-life & modal editors
+  - [Extras (`terminator` / `nala` / `zsh` / `vim` / `helix` / `tmux`)](docs/tools/extras.md) — GUI splitters, quality-of-life & modal editors

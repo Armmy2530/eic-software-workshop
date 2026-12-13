@@ -1,6 +1,21 @@
-# Extra Tools (`nala`, `zsh`, `vim`, `helix`, `tmux`)
+# Extra Tools (`terminator`, `nala`, `zsh`, `vim`, `helix`, `tmux`)
 
 These tools are helpful quality-of-life upgrades once you are comfortable with core `bash` and `nano`.
+
+---
+
+## `terminator` — Easy GUI Terminal Splitter (Native Ubuntu)
+
+If you are on native Ubuntu / Dual-Boot and want an easy graphical multi-pane terminal without learning `Ctrl+b` prefix keys (note: unlike `herdr` or `tmux`, closing the window closes the processes inside):
+
+```bash
+sudo apt update && sudo apt install -y terminator
+```
+
+- `Ctrl+Shift+E` — Split vertically (side by side)
+- `Ctrl+Shift+O` — Split horizontally (top / bottom)
+- `Ctrl+Shift+W` — Close current pane
+- *(On Windows + WSL2, **Windows Terminal** already supports GUI splits with `Alt+Shift+D`.)*
 
 ---
 

@@ -9,7 +9,7 @@ layout: section
 <!--
 [Timing: 16:20–16:21 (1m)]
 ยินดีกับผู้ชนะ Treasure Hunt ด้วยครับ!
-ช่วงสุดท้าย 15 นาทีนี้จะเป็น Tools Tour — ไม่ต้องจำวิธีใช้ทั้งหมดวันนี้นะครับ แค่ดูให้รู้ว่า "มีเครื่องมือพวกนี้อยู่บนโลก" เวลาเจอปัญหาบน Walkie จะได้หยิบมาใช้ถูกตัว
+ช่วงสุดท้าย 15 นาทีนี้จะเป็น Tools Tour — ไม่ต้องจำวิธีใช้ทั้งหมดวันนี้นะครับ แค่ดูหน้าตาและรู้ว่า "มีเครื่องมือพวกนี้อยู่บนโลก" เวลาเจอปัญหาบน Walkie จะได้หยิบมาใช้ถูกตัว
 -->
 
 ---
@@ -25,26 +25,22 @@ nvidia-smi
 nvtop
 ```
 
-- `nvidia-smi` — Quick snapshot: VRAM used, temp, GPU %
-- `nvtop` — Live terminal graph of GPU + processes
+- `nvidia-smi` — Quick snapshot: VRAM, temp, GPU %
+- `nvtop` — Live terminal graph of GPU & processes
 
 ::right::
 
-<div class="ml-4 mt-8 p-4 rounded bg-emerald-500/10 border border-emerald-500/30">
-
-### When to reach for it
-"Why is my perception node crashing with **CUDA out of memory**?"
-
-Run `nvtop` or `nvidia-smi` to see which leftover node is hogging VRAM!
-
+<div class="ml-4 flex flex-col gap-2">
+  <img src="/images/nvidia-smi.png" class="rounded-md shadow max-h-44 object-contain" alt="nvidia-smi terminal output" />
+  <img src="/images/nvtop.png" class="rounded-md shadow max-h-44 object-contain" alt="nvtop live GPU monitor" />
 </div>
 
 <!--
 [Timing: 16:21–16:24 (3m demo)]
 [LIVE DEMO]
 บนเครื่องจริงของ Walkie มีการ์ดจอ RTX 5090 เวลารันโมเดล vision/AI แล้วโปรแกรมค้างหรือขึ้น CUDA out of memory:
-- พิมพ์ nvidia-smi เพื่อดู snapshot ว่า VRAM เต็มหรือยัง และ process ไหนกินอยู่
-- หรือเปิด nvtop (ลงผ่าน sudo apt install nvtop) เพื่อดูกราฟแบบ real-time สวยๆ ได้เลยครับ
+- พิมพ์ nvidia-smi เพื่อดูตาราง snapshot ด้านบนว่า VRAM เต็มหรือยัง และ process ไหนกินอยู่
+- หรือเปิด nvtop (ลงผ่าน sudo apt install nvtop) เพื่อดูกราฟแบบ real-time ด้านล่างได้เลยครับ
 -->
 
 ---
@@ -59,16 +55,13 @@ Visual `top`/`htop` replacement (`sudo apt install btop`):
 btop
 ```
 
-- CPU cores, RAM, disk, and network in one terminal view
+- CPU cores, RAM, disk, and network in one view
 - Press `/` to filter a runaway ROS node and `k` to kill it
 
 ::right::
 
-<div class="ml-4 mt-8 p-4 rounded bg-sky-500/10 border border-sky-500/30">
-
-### When to reach for it
-When Walkie's laptop or onboard PC suddenly freezes or lags — spot CPU/RAM spikes in 2 seconds.
-
+<div class="ml-4 mt-2">
+  <img src="/images/btop.png" class="rounded-lg shadow-md border border-slate-500/30" alt="btop system resource monitor" />
 </div>
 
 <!--
@@ -92,16 +85,13 @@ cd ~/eic-software-workshop
 lazygit
 ```
 
-- Stage single lines/files with `Space`
+- Stage files/lines with `Space`
 - Commit (`c`), inspect diffs, switch branches (`b`), push (`P`)
 
 ::right::
 
-<div class="ml-4 mt-8 p-4 rounded bg-violet-500/10 border border-violet-500/30">
-
-### When to reach for it
-Over SSH on Walkie (no VS Code GUI!), `lazygit` lets you review diffs cleanly before committing fixes.
-
+<div class="ml-4 mt-2">
+  <img src="/images/lazygit.png" class="rounded-lg shadow-md border border-slate-500/30" alt="lazygit terminal Git UI" />
 </div>
 
 <!--
@@ -117,7 +107,7 @@ layout: two-cols
 
 # Remote Robot Access: `tailscale`
 
-Reach Walkie securely over campus Wi-Fi, hotspot, or home internet:
+Reach Walkie securely over campus Wi-Fi, hotspot, or home:
 
 ```bash {1,2}
 tailscale status
@@ -125,15 +115,12 @@ ssh walkie@walkie-robot
 ```
 
 - Mesh VPN (WireGuard) — **no router port-forwarding**
-- Gives Walkie a stable `100.x` IP & MagicDNS name
+- Free Personal plan caps at **6 users** → use **Node Sharing**
 
 ::right::
 
-<div class="ml-4 mt-8 p-4 rounded bg-amber-500/10 border border-amber-500/30">
-
-### Team Tip
-Free Personal Tailnets cap at **6 users** — use **Tailscale Node Sharing** or team ACLs when sharing robot access.
-
+<div class="ml-4 mt-4">
+  <img src="/images/tailscale.png" class="rounded-lg shadow-md" alt="tailscale status output" />
 </div>
 
 <!--
@@ -152,24 +139,23 @@ layout: two-cols
 
 **Worth knowing:**
 - `nala` — Cleaner, parallel UI for `apt` (`sudo nala install ...`)
-- `zsh` — Great prompt/autocomplete *(careful: ROS `setup.bash` needs `setup.zsh`!)*
+- `zsh` — Great autocomplete *(ROS needs `setup.zsh`, not `.bash`!)*
+
+**In your handout (for later):**
+- `vim` / `helix` (`hx`), `tmux`, `terminator`
 
 ::right::
 
-<div class="ml-4">
-
-**In your Cheat Sheet handout (for later):**
-- `vim` / `helix` (`hx`) — Modal editors when you outgrow `nano`
-- `tmux` — Pre-installed multiplexer on servers without `herdr`
-
+<div class="ml-4 mt-2">
+  <img src="/images/nala.png" class="rounded-lg shadow-md" alt="nala show btop output" />
 </div>
 
 <!--
 [Timing: 16:31–16:33 (2m)]
 อีก 2 ตัวที่อยากฝากชื่อไว้:
-- nala เป็นหน้ากากสวยๆ ของ apt (ลงด้วย sudo apt install nala)
+- nala เป็นหน้ากากสวยๆ ของ apt ดูตารางและสีอ่านง่ายกว่า apt เดิม (ลงด้วย sudo apt install nala)
 - zsh เป็น shell ที่แต่ง prompt สวยและ autocomplete เก่ง แต่ระวัง: ถ้าเปลี่ยนจาก bash เป็น zsh ต้อง source ไฟล์ .zsh แทน .bash นะครับ
-ส่วน vim, helix และ tmux พี่ใส่คู่มือเริ่มต้นไว้ให้ใน handout ชีทสรุป เอาไปลองเล่นต่อเองทีหลังได้ครับ
+ส่วน vim, helix, tmux และ terminator พี่ใส่คู่มือเริ่มต้นไว้ให้ใน handout ชีทสรุป เอาไปลองเล่นต่อเองทีหลังได้ครับ
 -->
 
 ---
@@ -187,7 +173,7 @@ layout: two-cols
 | Search & Pipe | `find` · `grep` · `less` · `\|` |
 | Perms & Apt | `chmod +x` · `sudo apt update/install` |
 | Jobs & Env | `Ctrl+C` · `ps` · `kill` · `source` |
-| Panes & SSH | `herdr` · `ip a` · `ssh` |
+| Panes & SSH | `herdr` · `terminator` · `ip a` · `ssh` |
 
 </div>
 

@@ -1,13 +1,13 @@
 # Segment 4: Multi-Terminal (`herdr`), SSH & ROS 2 Preview (15:35 – 15:50)
 
-**Slides:** [../slides/04-herdr-robot-connect.md](../slides/04-herdr-robot-connect.md) (5 slides · ~3.0 min/slide)  
+**Slides:** [../slides/04-herdr-robot-connect.md](../slides/04-herdr-robot-connect.md) (6 slides · ~2.5 min/slide)  
 **Time Budget:** 5m talk · 5m demo · 5m quick check + preview
 
 ## Learning Goals
 
 After this segment, attendees can:
 1. Explain why ROS development needs multiple terminals and persistent sessions.
-2. Launch a named `herdr` session, create/navigate panes, and detach/reattach (`Ctrl+b q`).
+2. Launch a named `herdr` session, create/navigate panes, and detach/reattach (`Ctrl+b q`) — plus know `terminator` (Ubuntu GUI) / Windows Terminal (`Alt+Shift+D`) for easy local GUI splits.
 3. Check their IP with `ip a` and understand the `ssh user@host` mental model for connecting to Walkie.
 
 ---
