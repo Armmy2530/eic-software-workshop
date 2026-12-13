@@ -88,3 +88,7 @@ Modal editors separate **Normal mode** (moving/editing) from **Insert mode** (ty
 - [WSL2 Ubuntu 24.04 Setup](../../../docs/setup/wsl2-ubuntu-24.04.md)
 - [Dual-Boot Ubuntu 24.04 Guide](../../../docs/setup/dual-boot-ubuntu.md)
 - [`herdr`](../../../docs/tools/herdr.md) · [`tailscale`](../../../docs/tools/tailscale.md) · [`lazygit`](../../../docs/tools/lazygit.md) · [Monitoring (`nvidia-smi` / `nvtop` / `btop`)](../../../docs/tools/monitoring.md) · [Extras (`terminator` / `nala` / `zsh` / `vim` / `helix` / `tmux`)](../../../docs/tools/extras.md)
+
+## 5. Recommended Video for More Useful Commands
+
+- [60 Linux Commands you NEED to know (in 10 minutes) — NetworkChuck](https://www.youtube.com/watch?v=gd7BXuUQ91w)

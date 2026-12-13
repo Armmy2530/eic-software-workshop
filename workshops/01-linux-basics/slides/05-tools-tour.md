@@ -237,3 +237,31 @@ layout: default
 สรุปคำสั่งทั้งหมดของวันนี้ในตารางนี้ครับ มีฉบับเต็มพร้อมคำอธิบายและคู่มือเครื่องมือทั้งหมดอยู่ใน handout/cheatsheet.md
 หลังจบวันนี้ใครอยากเตรียมเครื่องสำหรับ sensor และ Gazebo แนะนำดูคู่มือ Dual-boot Ubuntu 24.04 ได้เลย แล้วเจอกันใน Workshop ถัดไปเรื่อง pixi + ROS 2 Jazzy ครับ!
 -->
+
+---
+layout: default
+---
+
+# Want More Useful Commands?
+
+<div class="grid grid-cols-12 gap-8 items-center mt-6">
+<div class="col-span-5 space-y-4">
+
+### 60 Linux Commands You NEED to Know
+By **NetworkChuck** (~10 min)
+
+- Fast refresher on networking, processes, files, and handy CLI utilities beyond Day 1
+- <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank">youtube.com/watch?v=gd7BXuUQ91w</a>
+
+</div>
+<div class="col-span-7">
+  <a href="https://www.youtube.com/watch?v=gd7BXuUQ91w" target="_blank" class="block">
+    <img src="/images/yt-more-commands.jpg" class="w-full rounded-xl shadow-lg border border-slate-500/30" alt="60 Linux Commands you NEED to know (in 10 minutes) - NetworkChuck" />
+  </a>
+</div>
+</div>
+
+<!--
+[Extra Resource]
+ถ้าอยากเก็บคำสั่ง Linux ที่มีประโยชน์เพิ่มเติมหลังจากจบ workshop วันนี้ แนะนำคลิป "60 Linux Commands you NEED to know (in 10 minutes)" ของ NetworkChuck ครับ กดเปิดจากลิงก์ในสไลด์หรือใน handout/cheatsheet.md ได้เลย!
+-->
