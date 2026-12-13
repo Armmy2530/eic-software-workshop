@@ -39,8 +39,12 @@ npm run export:01   # Export PDF to exports/01-linux-basics.pdf
 
 ## Shared Docs
 
-- Setup:
+- **Setup:**
   - [WSL2 + Ubuntu 24.04 Setup Guide](docs/setup/wsl2-ubuntu-24.04.md)
-  - Dual-Boot Ubuntu 24.04 Guide *(planned)*
-- Tools *(populated alongside Workshop 01 segments)*:
-  - `herdr`, `tailscale`, `lazygit`, monitoring (`nvidia-smi` / `nvtop` / `btop`), and extras (`nala`, `zsh`, `vim`, `helix`, `tmux`)
+  - [Dual-Boot Ubuntu 24.04 Guide](docs/setup/dual-boot-ubuntu.md)
+- **Tools & Features:**
+  - [`herdr`](docs/tools/herdr.md) — Persistent terminal sessions & splits
+  - [`tailscale`](docs/tools/tailscale.md) — Remote SSH access to Walkie
+  - [`lazygit`](docs/tools/lazygit.md) — Terminal Git UI
+  - [Monitoring (`nvidia-smi` / `nvtop` / `btop`)](docs/tools/monitoring.md) — GPU & system resource monitors
+  - [Extras (`nala` / `zsh` / `vim` / `helix` / `tmux`)](docs/tools/extras.md) — Quality-of-life & modal editors
