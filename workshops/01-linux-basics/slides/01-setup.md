@@ -55,38 +55,27 @@ Pressing `Ctrl+C` kills your current process!
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Verify & Unpack `~/walkie_ws`
 
 Run in **Ubuntu 24.04** terminal:
 
-```bash {1,4}
+```bash {1,3,5}
 lsb_release -a
 
 git clone <REPO_URL> ~/eic-software-workshop
-bash ~/eic-software-workshop/workshops/01-linux-basics/sandbox/setup_walkie_ws.sh
+cd ~/eic-software-workshop
+bash workshops/01-linux-basics/sandbox/setup_walkie_ws.sh
 ```
-
-::right::
-
-<div class="ml-4">
 
 Expected output:
 
 ```text
-Distributor ID: Ubuntu
-Description:    Ubuntu 24.04.x LTS
-Release:        24.04
-Codename:       noble
-```
-
-```text
+Release: 24.04 (noble)
 [ok] Created /home/<you>/walkie_ws
 ```
-
-</div>
 
 <!--
 [Timing: 14:15–14:20 (5m clinic)]
