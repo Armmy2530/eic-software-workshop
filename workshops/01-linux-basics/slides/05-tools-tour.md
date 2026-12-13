@@ -13,55 +13,91 @@ layout: section
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
-# GPU Monitoring: `nvidia-smi` & `nvtop`
+# GPU Snapshot: `nvidia-smi`
+
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-3">
 
 Walkie runs vision & AI models on an **NVIDIA RTX 5090**:
 
-```bash {1,2}
+```bash
 nvidia-smi
-nvtop
 ```
 
-- `nvidia-smi` — Quick snapshot: VRAM, temp, GPU %
-- `nvtop` — Live terminal graph of GPU & processes
+- Quick snapshot of VRAM used, temperature, and GPU %
+- First check when a vision node crashes with **CUDA OOM**
 
-::right::
-
-<div class="ml-4 flex flex-col gap-2">
-  <img src="/images/nvidia-smi.png" class="rounded-md shadow max-h-44 object-contain" alt="nvidia-smi terminal output" />
-  <img src="/images/nvtop.png" class="rounded-md shadow max-h-44 object-contain" alt="nvtop live GPU monitor" />
+</div>
+<div class="col-span-7">
+  <img src="/images/nvidia-smi.png" class="w-full rounded-lg shadow-md" alt="nvidia-smi terminal output" />
+</div>
 </div>
 
 <!--
-[Timing: 16:21–16:24 (3m demo)]
+[Timing: 16:21–16:22:30 (1.5m demo)]
 [LIVE DEMO]
 บนเครื่องจริงของ Walkie มีการ์ดจอ RTX 5090 เวลารันโมเดล vision/AI แล้วโปรแกรมค้างหรือขึ้น CUDA out of memory:
-- พิมพ์ nvidia-smi เพื่อดูตาราง snapshot ด้านบนว่า VRAM เต็มหรือยัง และ process ไหนกินอยู่
-- หรือเปิด nvtop (ลงผ่าน sudo apt install nvtop) เพื่อดูกราฟแบบ real-time ด้านล่างได้เลยครับ
+พิมพ์ nvidia-smi เพื่อดู snapshot ได้เลยว่า VRAM เต็มหรือยัง และ process ไหนกินอยู่ครับ
 -->
 
 ---
-layout: two-cols
+layout: default
+---
+
+# Live GPU Graph: `nvtop`
+
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-3">
+
+Live terminal graph of GPU load & processes:
+
+```bash
+sudo apt install -y nvtop
+nvtop
+```
+
+- Watch VRAM & compute spike in real time
+- Press `F9` to kill a stuck GPU job, `q` to quit
+
+</div>
+<div class="col-span-7">
+  <img src="/images/nvtop.png" class="w-full rounded-lg shadow-md border border-slate-500/30" alt="nvtop live GPU monitor" />
+</div>
+</div>
+
+<!--
+[Timing: 16:22:30–16:24 (1.5m demo)]
+[LIVE DEMO]
+ถ้าอยากเห็นกราฟแบบ real-time เวลาเปิดโหนด AI หลายตัวพร้อมกัน ใช้ nvtop ครับ (ลงผ่าน sudo apt install nvtop)
+ดูง่ายมาก กด q เพื่อออก หรือ F9 เพื่อสั่งหยุดโปรเซสที่ค้างบน GPU ครับ
+-->
+
+---
+layout: default
 ---
 
 # System Monitoring: `btop`
 
-Visual `top`/`htop` replacement (`sudo apt install btop`):
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-3">
+
+Visual `top`/`htop` replacement:
 
 ```bash
+sudo apt install -y btop
 btop
 ```
 
 - CPU cores, RAM, disk, and network in one view
 - Press `/` to filter a runaway ROS node and `k` to kill it
 
-::right::
-
-<div class="ml-4 mt-2">
-  <img src="/images/btop.png" class="rounded-lg shadow-md border border-slate-500/30" alt="btop system resource monitor" />
+</div>
+<div class="col-span-7">
+  <img src="/images/btop.png" class="w-full rounded-lg shadow-md border border-slate-500/30" alt="btop system resource monitor" />
+</div>
 </div>
 
 <!--
@@ -73,25 +109,28 @@ btop
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Terminal Git UI: `lazygit`
 
-Remember Session 1's Git commands? `lazygit` makes them visual:
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-3">
+
+Visual Git over SSH (no VS Code GUI needed!):
 
 ```bash
 cd ~/eic-software-workshop
 lazygit
 ```
 
-- Stage files/lines with `Space`
+- Stage files or lines with `Space`
 - Commit (`c`), inspect diffs, switch branches (`b`), push (`P`)
 
-::right::
-
-<div class="ml-4 mt-2">
-  <img src="/images/lazygit.png" class="rounded-lg shadow-md border border-slate-500/30" alt="lazygit terminal Git UI" />
+</div>
+<div class="col-span-7">
+  <img src="/images/lazygit.png" class="w-full rounded-lg shadow-md" alt="lazygit terminal Git UI" />
+</div>
 </div>
 
 <!--
@@ -102,12 +141,15 @@ lazygit
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Remote Robot Access: `tailscale`
 
-Reach Walkie securely over campus Wi-Fi, hotspot, or home:
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-3">
+
+Reach Walkie securely over any Wi-Fi or hotspot:
 
 ```bash {1,2}
 tailscale status
@@ -115,12 +157,12 @@ ssh walkie@walkie-robot
 ```
 
 - Mesh VPN (WireGuard) — **no router port-forwarding**
-- Free Personal plan caps at **6 users** → use **Node Sharing**
+- Free plan caps at **6 users** → use **Node Sharing**
 
-::right::
-
-<div class="ml-4 mt-4">
-  <img src="/images/tailscale.png" class="rounded-lg shadow-md" alt="tailscale status output" />
+</div>
+<div class="col-span-7">
+  <img src="/images/tailscale.png" class="w-full rounded-lg shadow-md" alt="tailscale status output" />
+</div>
 </div>
 
 <!--
@@ -132,10 +174,13 @@ ssh walkie@walkie-robot
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Honorable Mentions & Level-Up Handout
+
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-4">
 
 **Worth knowing:**
 - `nala` — Cleaner, parallel UI for `apt` (`sudo nala install ...`)
@@ -144,10 +189,10 @@ layout: two-cols
 **In your handout (for later):**
 - `vim` / `helix` (`hx`), `tmux`, `terminator`
 
-::right::
-
-<div class="ml-4 mt-2">
-  <img src="/images/nala.png" class="rounded-lg shadow-md" alt="nala show btop output" />
+</div>
+<div class="col-span-7">
+  <img src="/images/nala.png" class="w-full rounded-lg shadow-md" alt="nala show btop output" />
+</div>
 </div>
 
 <!--
@@ -159,12 +204,13 @@ layout: two-cols
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Day-1 Command Cheat Sheet & Next Steps
 
-<div class="text-xs leading-tight">
+<div class="grid grid-cols-12 gap-8 items-start mt-4">
+<div class="col-span-7 text-xs leading-tight">
 
 | Task | Commands |
 | :--- | :--- |
@@ -176,16 +222,14 @@ layout: two-cols
 | Panes & SSH | `herdr` · `terminator` · `ip a` · `ssh` |
 
 </div>
-
-::right::
-
-<div class="ml-4 mt-6 p-4 rounded bg-teal-500/10 border border-teal-500/30">
+<div class="col-span-5 p-4 rounded-lg bg-teal-500/10 border border-teal-500/30">
 
 ### Next Steps After Today
 1. Read `handout/cheatsheet.md`
 2. Consider **Dual-Boot Ubuntu 24.04** before sensor/Gazebo labs
 3. Next workshop: **`pixi` + RoboStack (ROS 2 Jazzy)**!
 
+</div>
 </div>
 
 <!--

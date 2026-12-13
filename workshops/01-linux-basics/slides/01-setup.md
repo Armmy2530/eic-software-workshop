@@ -10,7 +10,7 @@ layout: default
 | **Dual-Boot Ubuntu 24.04** | ⚠️ Risky to partition in-room | ✅ Recommended daily driver |
 | **Docker** | ❌ Hides Linux basics | ✅ CI / deployment |
 
-<div class="mt-6 p-3 rounded bg-teal-500/10 border border-teal-500/30">
+<div class="mt-6 p-4 rounded-lg bg-teal-500/10 border border-teal-500/30">
 Rule of thumb: <b>WSL2 today</b> to learn safely · <b>Dual-boot Ubuntu 24.04</b> when running sensors & Gazebo.
 </div>
 
@@ -22,27 +22,30 @@ Rule of thumb: <b>WSL2 today</b> to learn safely · <b>Dual-boot Ubuntu 24.04</b
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Terminal Survival Shortcuts
 
-Do **not** use Windows `Ctrl+V` / `Ctrl+C` Habits!
+Do **not** use Windows `Ctrl+V` / `Ctrl+C` habits in a Linux terminal!
+
+<div class="grid grid-cols-12 gap-10 items-start mt-6">
+<div class="col-span-7 space-y-2">
 
 - `Tab` — Autocomplete paths & commands
 - `↑` / `↓` — Previous command history
 - `Ctrl+C` — **Stop / Cancel** running command
 - `Ctrl+Shift+V` — **Paste** into terminal
 
-::right::
-
-<div class="ml-4 mt-10 p-4 rounded bg-amber-500/10 border border-amber-500/30">
+</div>
+<div class="col-span-5 p-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
 
 ### Common Beginner Trap
 Pressing `Ctrl+V` prints `^V` instead of pasting.
 
 Pressing `Ctrl+C` kills your current process!
 
+</div>
 </div>
 
 <!--

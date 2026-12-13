@@ -12,10 +12,13 @@ layout: section
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Reading Logs Without Flooding Your Screen
+
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-6 space-y-3">
 
 ```bash {1,2,3}
 cat ~/walkie_ws/config/robot.yaml
@@ -25,11 +28,10 @@ less ~/walkie_ws/logs/nav.log
 
 - `cat` — Dump small files to terminal
 - `head` / `tail` — First / last `N` lines
-- `less` — Scroll large logs (`q` to quit, `/` to search)
+- `less` — Scroll large logs (`q` quit, `/` search)
 
-::right::
-
-<div class="ml-4">
+</div>
+<div class="col-span-6 space-y-2">
 
 Expected `tail -n 3` output:
 
@@ -39,6 +41,7 @@ Expected `tail -n 3` output:
 [14:00:22] [INFO] [walkie_bringup]: Recovery succeeded
 ```
 
+</div>
 </div>
 
 <!--
@@ -81,14 +84,17 @@ Expected output (`find` and `grep "ERROR"`):
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Permissions & `sudo`
 
 Why does `./check_walkie.sh` fail?
 
-```bash {1,2,4}
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-6 space-y-3">
+
+```bash {2,4}
 cd ~/walkie_ws/scripts
 ./check_walkie.sh
 ls -l check_walkie.sh
@@ -99,17 +105,13 @@ chmod +x check_walkie.sh
 - `r` read · `w` write · `x` **execute**
 - `chmod +x` makes a script runnable
 
-::right::
-
-<div class="ml-4">
+</div>
+<div class="col-span-6 space-y-2">
 
 Expected output:
 
 ```text
 bash: ./check_walkie.sh: Permission denied
-```
-
-```text
 -rw-r--r-- 1 you you 160 check_walkie.sh
 ```
 
@@ -120,6 +122,7 @@ After `chmod +x`:
 [Walkie Check] Status: READY FOR DAY 1!
 ```
 
+</div>
 </div>
 
 <!--
@@ -164,10 +167,13 @@ walkie_ws
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Process Control: `Ctrl+C`, `ps`, `kill`
+
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-6 space-y-3">
 
 ```bash {1,3,4}
 ./scripts/stuck_sensor.sh
@@ -180,9 +186,8 @@ kill <PID>
 - `ps aux | grep <name>` — Find PID
 - `kill <PID>` — Stop process (`kill -9` last resort)
 
-::right::
-
-<div class="ml-4">
+</div>
+<div class="col-span-6 space-y-3">
 
 Expected `ps aux | grep` output:
 
@@ -192,6 +197,7 @@ you   4812  0.0  0.0 ... bash ./scripts/stuck_sensor.sh
 
 Then `kill 4812` stops PID `4812`.
 
+</div>
 </div>
 
 <!--
@@ -203,12 +209,15 @@ Then `kill 4812` stops PID `4812`.
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Environment, `$PATH`, `~/.bashrc`, `source`
 
 Why does `ros2` say `command not found` until activated?
+
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-7 space-y-3">
 
 ```bash {1,2,3}
 echo $PATH
@@ -217,18 +226,18 @@ source ~/.bashrc
 ```
 
 - **Environment variables** tell your shell where tools live
-- `~/.bashrc` runs every time a new `bash` terminal opens
+- `~/.bashrc` runs whenever a new `bash` terminal opens
 - `source` loads settings into your **current** terminal
 
-::right::
-
-<div class="ml-4 mt-8 p-4 rounded bg-sky-500/10 border border-sky-500/30">
+</div>
+<div class="col-span-5 p-4 rounded-lg bg-sky-500/10 border border-sky-500/30">
 
 ### Why this matters for Walkie
 Later, `pixi shell` and `source install/setup.bash` update your terminal's `PATH` so `ros2` commands work.
 
 Forgot to activate? Every new terminal needs it!
 
+</div>
 </div>
 
 <!--

@@ -12,18 +12,22 @@ layout: section
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # What Is "Linux"?
 
 Linux is the **kernel** — the engine, not the whole car.
 
+<div class="grid grid-cols-12 gap-10 items-center mt-4">
+<div class="col-span-6 space-y-2">
+
 - **Kernel:** Talks to CPU, RAM, USB, GPU
 - **Shell (`bash`):** Translates your typed commands
 - **Apps / ROS 2:** Programs running on top
 
-::right::
+</div>
+<div class="col-span-6 flex justify-center">
 
 ```mermaid
 flowchart TB
@@ -31,6 +35,9 @@ flowchart TB
   B --> C["Linux Kernel (Engine)"]
   C --> D["Hardware: CPU · RAM · USB · GPU"]
 ```
+
+</div>
+</div>
 
 <!--
 [Timing: 14:25:30–14:27 (1.5m)]
@@ -47,6 +54,8 @@ layout: default
 
 **Distro** = Linux Kernel + Package Manager (`apt`) + Default Tools
 
+<div class="mt-6 flex justify-center">
+
 ```mermaid
 flowchart LR
   K["Linux Kernel"] --> U["Ubuntu (apt · friendly · ROS target)"]
@@ -54,7 +63,11 @@ flowchart LR
   K --> A["Arch (pacman · DIY)"]
 ```
 
+</div>
+
+<div class="mt-6">
 Same engine underneath — different tools and defaults on top.
+</div>
 
 <!--
 [Timing: 14:27–14:28:30 (1.5m)]
@@ -82,18 +95,22 @@ layout: default
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # The Linux Filesystem Tree
 
 No `C:\` or `D:\` drives — **everything starts at `/`**.
 
+<div class="grid grid-cols-12 gap-8 items-center mt-4">
+<div class="col-span-5 space-y-2">
+
 - `/` — Root of the entire system
 - `~` — Your home (`/home/<you>`)
 - `~/walkie_ws` — Today's robot workspace
 
-::right::
+</div>
+<div class="col-span-7 flex justify-center">
 
 ```mermaid
 flowchart TD
@@ -108,6 +125,9 @@ flowchart TD
   W --> SRC["src/"]
 ```
 
+</div>
+</div>
+
 <!--
 [Timing: 14:29:30–14:32 (2.5m)]
 ใน Windows เราคุ้นกับ Drive C:\, D:\ แต่ใน Linux ทุกอย่างเริ่มจากจุดเดียวคือ / (root) ครับ
@@ -116,10 +136,13 @@ flowchart TD
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Absolute vs. Relative Paths
+
+<div class="grid grid-cols-12 gap-10 items-start mt-6">
+<div class="col-span-7">
 
 | Path | Meaning |
 | :--- | :--- |
@@ -128,11 +151,10 @@ layout: two-cols
 | `./config` or `config` | **Relative** (from here) |
 | `.` / `..` | Current folder / **Parent** folder |
 
-::right::
+</div>
+<div class="col-span-5 space-y-3">
 
-<div class="ml-4 mt-8">
-
-Use `Tab` after typing 2–3 letters so you never mistype a path!
+Press `Tab` after 2–3 letters so you never mistype a path!
 
 ```bash
 cd ~/walkie_ws
@@ -140,6 +162,7 @@ cd config
 cd ..
 ```
 
+</div>
 </div>
 
 <!--
@@ -151,10 +174,13 @@ cd ..
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Looking Around & Moving
+
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-6 space-y-3">
 
 ```bash {1,2,4}
 pwd
@@ -167,9 +193,8 @@ ls -la
 - `ls -la` — List **all** files (including `.hidden` ones)
 - `cd` — Change directory
 
-::right::
-
-<div class="ml-4">
+</div>
+<div class="col-span-6 space-y-3">
 
 Expected output:
 
@@ -180,8 +205,9 @@ Expected output:
 -rw-rw-r-- robot.yaml
 ```
 
-Look closely: files starting with `.` are **hidden** unless you pass `-a`!
+Files starting with `.` are **hidden** unless you pass `-a`!
 
+</div>
 </div>
 
 <!--
@@ -193,10 +219,13 @@ Look closely: files starting with `.` are **hidden** unless you pass `-a`!
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Creating & Organizing Files
+
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-7 space-y-3">
 
 ```bash {2,3,4,5}
 cd ~/walkie_ws
@@ -210,9 +239,8 @@ mv notes/day1.txt notes/walkie_notes.txt
 - `touch` — Create empty file
 - `cp` / `mv` — Copy / Move (or rename)
 
-::right::
-
-<div class="ml-4 mt-8 p-4 rounded bg-rose-500/10 border border-rose-500/30">
+</div>
+<div class="col-span-5 p-4 rounded-lg bg-rose-500/10 border border-rose-500/30">
 
 ### ⚠️ Deleting Safely (`rm`)
 `rm` has **no Recycle Bin**!
@@ -223,6 +251,7 @@ mv notes/day1.txt notes/walkie_notes.txt
 Always double-check `pwd` before `rm -rf`.
 
 </div>
+</div>
 
 <!--
 [Timing: 14:38–14:43:30 (5.5m: demo + rm warning)]
@@ -232,7 +261,7 @@ Always double-check `pwd` before `rm -rf`.
 -->
 
 ---
-layout: two-cols
+layout: default
 ---
 
 # Editing Configs with `nano`
@@ -243,14 +272,17 @@ Open a YAML file in the terminal:
 nano ~/walkie_ws/config/robot.yaml
 ```
 
+<div class="grid grid-cols-12 gap-10 items-start mt-4">
+<div class="col-span-6 space-y-2">
+
 Bottom shortcut bar (`^` = `Ctrl`):
 
 - `Ctrl+O` then `Enter` — **Save**
 - `Ctrl+X` — **Exit**
+- Arrow keys move the cursor (not mouse)
 
-::right::
-
-<div class="ml-4">
+</div>
+<div class="col-span-6">
 
 Inside `robot.yaml`:
 
@@ -261,8 +293,7 @@ ros_domain_id: 42
 lidar_port: /dev/ttyUSB0
 ```
 
-Use arrow keys (mouse doesn't move the cursor by default in `nano`).
-
+</div>
 </div>
 
 <!--
