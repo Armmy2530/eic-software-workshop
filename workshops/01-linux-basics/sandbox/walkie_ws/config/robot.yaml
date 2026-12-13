@@ -1,0 +1,6 @@
+robot_name: walkie_sim
+ros_distro: jazzy
+ros_domain_id: 42
+lidar_port: /dev/ttyUSB0
+camera_topic: /camera/image_raw
+max_linear_speed: 0.45

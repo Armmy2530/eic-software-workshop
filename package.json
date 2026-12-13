@@ -1,0 +1,15 @@
+{
+  "name": "eic-software-workshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:01": "slidev workshops/01-linux-basics/slides.md",
+    "build:01": "slidev build workshops/01-linux-basics/slides.md --out ../../dist/01-linux-basics",
+    "export:01": "slidev export workshops/01-linux-basics/slides.md --output exports/01-linux-basics.pdf --wait 1000"
+  },
+  "devDependencies": {
+    "@slidev/cli": "latest",
+    "@slidev/theme-default": "latest",
+    "playwright-chromium": "latest"
+  }
+}

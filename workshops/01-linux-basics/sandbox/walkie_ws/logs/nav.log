@@ -1,0 +1,9 @@
+[2026-12-13 14:00:01] [INFO] [walkie_bringup]: Starting Walkie base controller (ROS 2 Jazzy)
+[2026-12-13 14:00:02] [INFO] [lidar_node]: Connected on /dev/ttyUSB0 at 10 Hz
+[2026-12-13 14:00:04] [WARN] [battery_monitor]: Cell voltage slightly low: 22.8V
+[2026-12-13 14:00:07] [INFO] [nav2_planner]: Global costmap initialized (0.05 m/px)
+[2026-12-13 14:00:11] [ERROR] [camera_node]: Failed to open /dev/video2: Permission denied
+[2026-12-13 14:00:12] [INFO] [nav2_controller]: Goal received: (x=2.40, y=-1.10)
+[2026-12-13 14:00:15] [WARN] [lidar_node]: Dropped 2 scan packets on /scan
+[2026-12-13 14:00:19] [ERROR] [nav2_controller]: TF lookup timeout for frame base_link -> map
+[2026-12-13 14:00:22] [INFO] [walkie_bringup]: Recovery behavior succeeded, resuming navigation
