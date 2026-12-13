@@ -65,10 +65,11 @@ layout: default
 
 Run in **Ubuntu 24.04** terminal:
 
-```bash {1,3,5}
+```bash {1,4,6}
 lsb_release -a
 
-git clone <REPO_URL> ~/eic-software-workshop
+cd ~
+git clone https://github.com/Armmy2530/eic-software-workshop.git
 cd ~/eic-software-workshop
 bash workshops/01-linux-basics/sandbox/setup_walkie_ws.sh
 ```

@@ -35,7 +35,7 @@ Codename:       noble
 
 ```bash
 git --version
-git clone <REPO_URL> ~/eic-software-workshop
+git clone https://github.com/Armmy2530/eic-software-workshop.git ~/eic-software-workshop
 ```
 
 Expected output:
