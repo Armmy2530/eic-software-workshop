@@ -1,0 +1,9 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 6 OF 6
+CODE: 1df4r
+
+FINAL RECORD
+Assemble all six CODE values in piece-number order.
+Use the URL prefix from the mission brief.
+Open the completed link in your browser to claim the prize.

@@ -1,0 +1,13 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 5 OF 6
+CODE: 152326
+
+ARCHIVE DELIVERY
+The last piece was filed under the dispatch marker:
+
+COPPER-OTTER-73
+
+Use grep to find that exact marker in the archive dispatch log.
+The matching line identifies the directory holding the final piece.
+Directory names in that log are relative to the archive folder.

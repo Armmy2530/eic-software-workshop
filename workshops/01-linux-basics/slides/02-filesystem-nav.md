@@ -79,6 +79,26 @@ Same engine underneath — different tools and defaults on top.
 layout: default
 ---
 
+# Same OS, Different UI: Desktop Environments (DE)
+
+On Linux, the **Desktop Environment (DE)** is swappable — different look, **identical OS & commands**.
+
+<div class="mt-4">
+  <img src="/images/linux-de-compare.svg" class="w-full max-h-86 object-contain mx-auto" alt="Same Ubuntu 24.04 OS with different Desktop Environments: GNOME, KDE Plasma, XFCE, and Hyprland/i3" />
+</div>
+
+<!--
+[Timing: 14:28:30–14:29:30 (1m)]
+อีกเรื่องที่มือใหม่มักงงเวลาเห็นจอ Linux ของเพื่อนแต่ละคนหน้าตาไม่เหมือนกันเลย:
+บน Windows หรือ macOS หน้าตา UI จะถูกผูกติดกับตัวระบบ แต่บน Linux ส่วนหน้าตา UI เรียกว่า Desktop Environment (DE) ซึ่งถอดเปลี่ยนได้!
+เช่น Ubuntu 24.04 ตัวเดียวกันเลย แต่ใส่ GNOME จะได้ Ubuntu ปกติ (คล้าย macOS), ใส่ KDE Plasma จะได้ Kubuntu (คล้าย Windows แต่งได้ละเอียดมาก), ใส่ XFCE จะได้ Xubuntu (เบาและเร็ว), หรือสายคีย์บอร์ดจะใช้ Tiling WM อย่าง Hyprland/i3
+ที่สำคัญคือ: ไม่ว่าจะใช้หน้าตาแบบไหน ข้างล่างเป็น OS เดียวกัน คำสั่ง terminal, apt และ ROS 2 เหมือนกัน 100% ครับ!
+-->
+
+---
+layout: default
+---
+
 # Why Ubuntu 24.04 LTS for Walkie?
 
 1. **Matches Walkie:** Same OS as the robot's onboard computer

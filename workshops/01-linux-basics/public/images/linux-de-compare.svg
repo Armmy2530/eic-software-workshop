@@ -1,0 +1,148 @@
+<svg viewBox="0 0 880 320" width="880" height="320" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="gnome-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e95420"/>
+      <stop offset="100%" stop-color="#77216f"/>
+    </linearGradient>
+    <linearGradient id="kde-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d99f3"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="xfce-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="tile-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card 1: GNOME (Ubuntu) -->
+  <g transform="translate(8, 8)">
+    <rect x="0" y="0" width="204" height="206" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <!-- Mini screen -->
+    <rect x="12" y="12" width="180" height="106" rx="7" fill="url(#gnome-bg)"/>
+    <!-- Top bar -->
+    <rect x="12" y="12" width="180" height="14" rx="7" fill="#1c1917" fill-opacity="0.88"/>
+    <rect x="12" y="20" width="180" height="6" fill="#1c1917" fill-opacity="0.88"/>
+    <rect x="86" y="16" width="32" height="6" rx="3" fill="#e7e5e4" fill-opacity="0.85"/>
+    <!-- Left Dock -->
+    <rect x="15" y="30" width="16" height="82" rx="4" fill="#1c1917" fill-opacity="0.72"/>
+    <rect x="18" y="35" width="10" height="10" rx="2.5" fill="#fb923c"/>
+    <rect x="18" y="50" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+    <rect x="18" y="65" width="10" height="10" rx="2.5" fill="#4ade80"/>
+    <rect x="18" y="80" width="10" height="10" rx="2.5" fill="#c084fc"/>
+    <!-- Floating Window -->
+    <rect x="44" y="36" width="134" height="68" rx="6" fill="#ffffff" fill-opacity="0.95"/>
+    <rect x="44" y="36" width="134" height="14" rx="6" fill="#f5f5f4"/>
+    <rect x="44" y="44" width="134" height="6" fill="#f5f5f4"/>
+    <circle cx="169" cy="43" r="2.8" fill="#ef4444"/>
+    <rect x="54" y="58" width="66" height="6" rx="3" fill="#cbd5e1"/>
+    <rect x="54" y="70" width="96" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="54" y="82" width="76" height="6" rx="3" fill="#e2e8f0"/>
+    <!-- Labels -->
+    <text x="102" y="142" text-anchor="middle" class="sans" font-size="17px" font-weight="700" fill="#1e293b">GNOME</text>
+    <rect x="40" y="150" width="124" height="20" rx="10" fill="#ffedd5" stroke="#fdba74" stroke-width="1"/>
+    <text x="102" y="164" text-anchor="middle" class="sans" font-size="11.5px" font-weight="600" fill="#9a3412">Ubuntu (Default)</text>
+    <text x="102" y="190" text-anchor="middle" class="sans" font-size="12px" fill="#475569">Clean · Dock on side</text>
+  </g>
+
+  <!-- Card 2: KDE Plasma (Kubuntu) -->
+  <g transform="translate(228, 8)">
+    <rect x="0" y="0" width="204" height="206" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <!-- Mini screen -->
+    <rect x="12" y="12" width="180" height="106" rx="7" fill="url(#kde-bg)"/>
+    <!-- Window 1 (back) -->
+    <rect x="24" y="22" width="96" height="58" rx="5" fill="#e2e8f0" fill-opacity="0.92"/>
+    <rect x="24" y="22" width="96" height="12" rx="5" fill="#cbd5e1"/>
+    <!-- Window 2 (front) -->
+    <rect x="64" y="36" width="114" height="56" rx="5" fill="#ffffff" fill-opacity="0.97"/>
+    <rect x="64" y="36" width="114" height="13" rx="5" fill="#dbeafe"/>
+    <circle cx="170" cy="42.5" r="2.6" fill="#ef4444"/>
+    <rect x="74" y="56" width="74" height="6" rx="3" fill="#93c5fd"/>
+    <rect x="74" y="68" width="90" height="6" rx="3" fill="#e2e8f0"/>
+    <!-- Bottom Taskbar -->
+    <rect x="12" y="102" width="180" height="16" rx="4" fill="#0f172a" fill-opacity="0.88"/>
+    <circle cx="22" cy="110" r="4" fill="#38bdf8"/>
+    <rect x="32" y="106" width="12" height="8" rx="2" fill="#60a5fa"/>
+    <rect x="48" y="106" width="12" height="8" rx="2" fill="#94a3b8"/>
+    <rect x="160" y="107" width="24" height="6" rx="2" fill="#cbd5e1" fill-opacity="0.8"/>
+    <!-- Labels -->
+    <text x="102" y="142" text-anchor="middle" class="sans" font-size="17px" font-weight="700" fill="#1e293b">KDE Plasma</text>
+    <rect x="52" y="150" width="100" height="20" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="102" y="164" text-anchor="middle" class="sans" font-size="11.5px" font-weight="600" fill="#1d4ed8">Kubuntu</text>
+    <text x="102" y="190" text-anchor="middle" class="sans" font-size="12px" fill="#475569">Windows-like · Custom</text>
+  </g>
+
+  <!-- Card 3: XFCE (Xubuntu) -->
+  <g transform="translate(448, 8)">
+    <rect x="0" y="0" width="204" height="206" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+    <!-- Mini screen -->
+    <rect x="12" y="12" width="180" height="106" rx="7" fill="url(#xfce-bg)"/>
+    <!-- Top panel -->
+    <rect x="12" y="12" width="180" height="13" rx="5" fill="#0f172a" fill-opacity="0.85"/>
+    <rect x="18" y="16" width="26" height="5" rx="2" fill="#2dd4bf"/>
+    <rect x="164" y="16" width="20" height="5" rx="2" fill="#cbd5e1"/>
+    <!-- Terminal window -->
+    <rect x="34" y="34" width="136" height="62" rx="5" fill="#0f172a" stroke="#5eead4" stroke-width="1.2"/>
+    <rect x="34" y="34" width="136" height="12" rx="5" fill="#1e293b"/>
+    <text x="44" y="60" class="mono" font-size="9.5px" fill="#5eead4">$ ls ~/walkie_ws</text>
+    <text x="44" y="74" class="mono" font-size="9px" fill="#cbd5e1">config logs scripts src</text>
+    <!-- Bottom mini dock -->
+    <rect x="64" y="103" width="76" height="12" rx="4" fill="#0f172a" fill-opacity="0.75"/>
+    <circle cx="78" cy="109" r="3.2" fill="#2dd4bf"/>
+    <circle cx="94" cy="109" r="3.2" fill="#38bdf8"/>
+    <circle cx="110" cy="109" r="3.2" fill="#fbbf24"/>
+    <circle cx="126" cy="109" r="3.2" fill="#f87171"/>
+    <!-- Labels -->
+    <text x="102" y="142" text-anchor="middle" class="sans" font-size="17px" font-weight="700" fill="#1e293b">XFCE</text>
+    <rect x="52" y="150" width="100" height="20" rx="10" fill="#ccfbf1" stroke="#5eead4" stroke-width="1"/>
+    <text x="102" y="164" text-anchor="middle" class="sans" font-size="11.5px" font-weight="600" fill="#0f766e">Xubuntu</text>
+    <text x="102" y="190" text-anchor="middle" class="sans" font-size="12px" fill="#475569">Lightweight · Low RAM</text>
+  </g>
+
+  <!-- Card 4: Tiling WM (Hyprland / i3) -->
+  <g transform="translate(668, 8)">
+    <rect x="0" y="0" width="204" height="206" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+    <!-- Mini screen -->
+    <rect x="12" y="12" width="180" height="106" rx="7" fill="url(#tile-bg)"/>
+    <!-- Slim status bar -->
+    <rect x="17" y="16" width="170" height="10" rx="3" fill="#1e293b"/>
+    <rect x="22" y="19" width="10" height="4" rx="1.5" fill="#a78bfa"/>
+    <rect x="36" y="19" width="10" height="4" rx="1.5" fill="#475569"/>
+    <rect x="158" y="19" width="24" height="4" rx="1.5" fill="#38bdf8"/>
+    <!-- Auto-tiled panes (no overlap) -->
+    <rect x="17" y="31" width="96" height="82" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect x="24" y="40" width="54" height="5" rx="2" fill="#c4b5fd"/>
+    <rect x="24" y="51" width="76" height="4.5" rx="2" fill="#475569"/>
+    <rect x="24" y="61" width="64" height="4.5" rx="2" fill="#475569"/>
+    <rect x="24" y="71" width="70" height="4.5" rx="2" fill="#38bdf8" fill-opacity="0.7"/>
+    <rect x="118" y="31" width="69" height="39" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+    <rect x="125" y="41" width="44" height="5" rx="2" fill="#34d399"/>
+    <rect x="125" y="52" width="52" height="4.5" rx="2" fill="#475569"/>
+    <rect x="118" y="75" width="69" height="38" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+    <rect x="125" y="85" width="48" height="5" rx="2" fill="#f472b6"/>
+    <rect x="125" y="96" width="38" height="4.5" rx="2" fill="#475569"/>
+    <!-- Labels -->
+    <text x="102" y="142" text-anchor="middle" class="sans" font-size="17px" font-weight="700" fill="#1e293b">Hyprland / i3</text>
+    <rect x="44" y="150" width="116" height="20" rx="10" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="102" y="164" text-anchor="middle" class="sans" font-size="11.5px" font-weight="600" fill="#6d28d9">Tiling WM</text>
+    <text x="102" y="190" text-anchor="middle" class="sans" font-size="12px" fill="#475569">Keyboard-first · Tiled</text>
+  </g>
+
+  <!-- Vertical connectors down to shared OS bar -->
+  <line x1="110" y1="214" x2="110" y2="244" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="330" y1="214" x2="330" y2="244" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="550" y1="214" x2="550" y2="244" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="770" y1="214" x2="770" y2="244" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- Shared OS Foundation Bar -->
+  <rect x="8" y="244" width="864" height="68" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.4"/>
+  <text x="440" y="271" text-anchor="middle" class="sans" font-size="18px" font-weight="700" fill="#064e3b">Same OS Underneath — e.g., Ubuntu 24.04 LTS</text>
+  <text x="440" y="296" text-anchor="middle" class="mono" font-size="13.5px" font-weight="600" fill="#047857">Same Linux Kernel  ·  Same apt packages  ·  Same bash &amp; ROS 2 commands</text>
+</svg>

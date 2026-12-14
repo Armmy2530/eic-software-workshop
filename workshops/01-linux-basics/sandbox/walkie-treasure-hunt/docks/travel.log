@@ -1,0 +1,11 @@
+DOCK TRAVEL LOG - OLDEST TO NEWEST
+Dock reports use the dock name as the filename.
+
+10:10 mission=WLK-42 event=ARRIVED dock=dock08
+10:11 mission=WLK-42 event=BATTERY charge=20
+10:12 mission=WLK-42 event=DEPARTED dock=dock08
+10:13 mission=WLK-17 event=ARRIVED dock=dock08
+10:14 mission=WLK-42 event=ARRIVED dock=dock12
+10:15 mission=WLK-42 event=BATTERY charge=55
+10:16 mission=WLK-17 event=ARRIVED dock=dock08
+10:17 mission=WLK-42 event=STATUS value=PARKED

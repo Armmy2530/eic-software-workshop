@@ -21,8 +21,8 @@ After this session, every junior can:
 | 14:55–15:25 | 3. Search, Perms, Packages & Env | 8m / 10m / 12m | [03-search-perms-env.md](slides/03-search-perms-env.md) | [03-search-perms-env.md](docs/03-search-perms-env.md) |
 | 15:25–15:35 | Break #2 | — | — | — |
 | 15:35–15:50 | 4. Multi-Terminal (`herdr`), SSH & ROS Preview | 5m / 5m / 5m | [04-herdr-robot-connect.md](slides/04-herdr-robot-connect.md) | [04-herdr-robot-connect.md](docs/04-herdr-robot-connect.md) |
-| 15:50–16:20 | 5. Treasure Hunt (Khemin) | 0m / 0m / 30m | — | [05-treasure-hunt-brief.md](docs/05-treasure-hunt-brief.md) |
-| 16:20–16:35 | 6. Armmy's Linux Tools Tour | 3m / 12m / 0m | [05-tools-tour.md](slides/05-tools-tour.md) | [06-tools-tour.md](docs/06-tools-tour.md) |
+| 15:50–16:20 | 5. Treasure Hunt (Khemin) | 0m / 0m / 30m | [05-treasure-hunt.md](slides/05-treasure-hunt.md) | [05-treasure-hunt-brief.md](docs/05-treasure-hunt-brief.md) |
+| 16:20–16:35 | 6. Armmy's Linux Tools Tour | 3m / 12m / 0m | [06-tools-tour.md](slides/06-tools-tour.md) | [06-tools-tour.md](docs/06-tools-tour.md) |
 
 - Instructor Runbook: [00-instructor-runbook.md](docs/00-instructor-runbook.md)
 - Attendee Takeaway Handout: [cheatsheet.md](handout/cheatsheet.md)

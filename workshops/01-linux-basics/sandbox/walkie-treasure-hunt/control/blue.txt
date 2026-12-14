@@ -1,0 +1,6 @@
+BLUE CONSOLE REPORT
+CONNECTION: OFFLINE
+SIGNAL: STRONG
+
+Signal measurement completed before the console was disconnected.
+The operator is waiting for the next connection test.

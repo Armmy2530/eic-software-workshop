@@ -1,0 +1,9 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 3 OF 6
+CODE: 7713a1
+
+CONTROL ROOM NOTE
+Three consoles have reports, but only one is ONLINE with a STRONG
+signal. The control panel lists both readings.
+Its matching console report holds the next piece.

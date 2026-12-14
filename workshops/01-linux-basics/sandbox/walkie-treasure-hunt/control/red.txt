@@ -1,0 +1,7 @@
+RED CONSOLE REPORT
+CONNECTION: ONLINE
+SIGNAL: WEAK
+STATUS: ARCHIVED
+
+The antenna needs adjustment. The connection stayed online during
+the previous test, but the signal did not reach the target level.
