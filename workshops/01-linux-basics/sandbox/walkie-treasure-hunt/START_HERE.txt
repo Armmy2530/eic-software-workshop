@@ -1,0 +1,45 @@
+WALKIE'S MISSING STARTUP CODE
+Six pieces. One mission. One prize.
+
+MISSION BRIEF
+Walkie's startup code is scattered through the station.
+Your current mission is WLK-42.
+Recover all six code pieces and reconstruct the prize link.
+
+READING THE STATION'S RECORDS
+Each real piece has a number and a CODE value. Each number occurs
+once. The station also contains ordinary paperwork: use the clues
+to choose which records to investigate.
+Keep track of your mission when reading logs for multiple robots.
+
+HOW TO FINISH
+Collect pieces 1 through 6. Join their CODE values in numerical
+order, with no spaces, quotes, labels, or line breaks.
+Append the joined code to this prefix, keeping the final =:
+
+https://gift.truemoney.com/campaign/?v=
+
+Open the completed link in your browser to claim the prize.
+The first successful claim wins. There is one prize.
+Everyone can keep solving after the prize has been claimed.
+
+FIRST STEP - DO THIS TOGETHER
+From this starting folder, enter these commands one line at a time:
+
+pwd
+ls
+cd lab
+ls
+cat part1.txt
+
+After this first piece, use the clues and evidence to decide where
+to look and which commands to use. Explore through the terminal.
+Commands taught in the lecture, including search commands, are allowed.
+
+HINTS ARE YOUR CHOICE
+Ask the instructor for a command reminder or a puzzle hint whenever
+you want one. There is no penalty. Hints are kept outside the game.
+
+TIME
+You have 20 minutes to hunt after the guided first step.
+The whole activity ends within 30 minutes.

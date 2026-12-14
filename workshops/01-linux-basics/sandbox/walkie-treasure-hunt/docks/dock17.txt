@@ -1,0 +1,3 @@
+DOCK 17 REPORT
+Charging indicator tested with the spare battery pack.
+Bay is waiting for its next scheduled visitor.

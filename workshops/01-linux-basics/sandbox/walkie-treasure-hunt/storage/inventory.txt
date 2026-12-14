@@ -1,0 +1,8 @@
+STOCK RECORD
+MISSION: WLK-17
+STATUS: ACTIVE
+
+Replacement batteries: 4
+Spare screws: 24
+Packing foam: 3 sheets
+These supplies are reserved for the mission named above.

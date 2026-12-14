@@ -1,0 +1,8 @@
+CONTROL PANEL
+
+CONSOLE    CONNECTION    SIGNAL
+red        ONLINE        WEAK
+blue       OFFLINE       STRONG
+green      ONLINE        STRONG
+
+Each console's report uses its color as the filename.

@@ -1,0 +1,10 @@
+WORKSHOP REPAIR LOG
+Record paths are relative to the workshop folder.
+
+09:00 mission=WLK-17 event=READY record=../storage/inventory.txt
+09:01 mission=WLK-42 event=RECEIVED item=left_motor
+09:02 mission=WLK-42 event=TEST motor=PASS
+09:03 mission=WLK-42 event=TEST sensor=PASS
+09:04 mission=WLK-42 event=READY record=bench/calibration.txt
+09:05 mission=WLK-17 event=IDLE
+09:06 mission=WLK-42 event=CLEANUP result=COMPLETE

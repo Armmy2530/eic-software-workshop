@@ -1,0 +1,4 @@
+ROOM 42 OFFICE INVENTORY
+Document trays: 2
+Label holders: 4
+Storage boxes: 3

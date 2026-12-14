@@ -1,0 +1,8 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 2 OF 6
+CODE: 7961f4
+
+REPAIR TEAM'S MESSAGE
+The workshop repair log records where the next piece was left.
+Find the READY entry for this mission.

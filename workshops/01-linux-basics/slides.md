@@ -43,5 +43,9 @@ src: ./slides/04-herdr-robot-connect.md
 ---
 
 ---
-src: ./slides/05-tools-tour.md
+src: ./slides/05-treasure-hunt.md
+---
+
+---
+src: ./slides/06-tools-tour.md
 ---

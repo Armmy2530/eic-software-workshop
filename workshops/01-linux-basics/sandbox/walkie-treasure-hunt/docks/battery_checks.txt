@@ -1,0 +1,3 @@
+BATTERY CHECK SUMMARY
+Battery contacts checked before each departure.
+Charge readings are recorded in the travel log as separate events.

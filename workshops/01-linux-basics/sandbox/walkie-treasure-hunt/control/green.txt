@@ -1,0 +1,9 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 4 OF 6
+CODE: 67c88f
+
+DOCKING MESSAGE
+The travel log at the docks records where robots recharge.
+The fifth piece is at the last dock that THIS mission ARRIVED at.
+Battery readings and other missions' movements are also in the log.

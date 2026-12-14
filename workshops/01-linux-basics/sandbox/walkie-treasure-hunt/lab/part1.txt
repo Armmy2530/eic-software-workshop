@@ -1,0 +1,9 @@
+MISSION: WLK-42
+STATUS: ACTIVE
+PIECE 1 OF 6
+CODE: 01a270
+
+KEEPER'S NOTE
+Spare supplies wait in storage.
+Today's inventory is hidden somewhere among the storage records,
+out of sight in an ordinary view of the folder.

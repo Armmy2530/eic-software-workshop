@@ -1,7 +1,17 @@
 # Segment 5: Treasure Hunt Alignment Brief (15:50 – 16:20 · Khemin)
 
-**Duration:** 30 minutes (attendee hands-on capstone)  
-**Format:** Self-contained file workspace / puzzle where attendees use Linux commands to find clues or flags.
+**Slides:** [../slides/05-treasure-hunt.md](../slides/05-treasure-hunt.md) (3 slides)  
+**Sandbox Folder:** [../sandbox/walkie-treasure-hunt/](../sandbox/walkie-treasure-hunt/) (start with `START_HERE.txt`)  
+**Duration:** 30 minutes (guided Step 1 + 20-minute hunt + wrap-up)  
+**Format:** Self-contained terminal puzzle (*Walkie's Missing Startup Code*, mission `WLK-42`) where attendees recover 6 `CODE` pieces to assemble the prize link.
+
+## Quick Start for Attendees
+
+```bash
+cd ~/eic-software-workshop
+cd workshops/01-linux-basics/sandbox/walkie-treasure-hunt
+cat START_HERE.txt
+```
 
 This checklist documents **exactly what attendees were taught in Segments 1–3** before the Treasure Hunt begins so Khemin's clues match their skill set without dead-ends.
 

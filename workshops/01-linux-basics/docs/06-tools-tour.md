@@ -1,6 +1,6 @@
 # Segment 6: Linux Tools Tour (16:20 – 16:35)
 
-**Slides:** [../slides/05-tools-tour.md](../slides/05-tools-tour.md) (7 slides · ~2.1 min/slide)  
+**Slides:** [../slides/06-tools-tour.md](../slides/06-tools-tour.md) (8 slides · ~1.9 min/slide)  
 **Time Budget:** 3m talk · 12m fast demo (no attendee installs during the talk)
 
 ## Learning Goals
