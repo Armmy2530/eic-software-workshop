@@ -5,7 +5,11 @@
   "scripts": {
     "dev:01": "slidev workshops/01-linux-basics/slides.md",
     "build:01": "slidev build workshops/01-linux-basics/slides.md --out ../../dist/01-linux-basics",
-    "export:01": "slidev export workshops/01-linux-basics/slides.md --output exports/01-linux-basics.pdf --wait 1000"
+    "export:01": "slidev export workshops/01-linux-basics/slides.md --output exports/01-linux-basics.pdf --wait 1000",
+    "dev:02": "slidev workshops/02-ros101/slides.md",
+    "build:02": "slidev build workshops/02-ros101/slides.md --out ../../dist/02-ros101",
+    "export:02": "slidev export workshops/02-ros101/slides.md --output exports/02-ros101.pdf --wait 1000",
+    "export:02:png": "slidev export workshops/02-ros101/slides.md --format png --output exports/02-ros101-png --wait 1000"
   },
   "devDependencies": {
     "@slidev/cli": "latest",

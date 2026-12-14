@@ -20,6 +20,7 @@ Hands-on software workshops for junior members developing **Walkie** (RoboCup@Ho
 | ID | Title | Target Stack | Materials |
 | :--- | :--- | :--- | :--- |
 | `01` | Linux & GitHub Basics (Walkie Day 1) | Ubuntu 24.04 (WSL2 / Native), bash, `herdr` | [Workshop 01 README](workshops/01-linux-basics/README.md) · [Live Slides](https://armmy2530.github.io/eic-software-workshop/01-linux-basics/) · [Slide Source](workshops/01-linux-basics/slides.md) · [Cheat Sheet](workshops/01-linux-basics/handout/cheatsheet.md) |
+| `02` | ROS 101: Installing ROS 2 Jazzy *(WIP)* | Ubuntu 24.04, `pixi` + RoboStack, Docker | [Workshop 02 README](workshops/02-ros101/README.md) · [Live Slides](https://armmy2530.github.io/eic-software-workshop/02-ros101/) · [Slide Source](workshops/02-ros101/slides.md) |
 
 ## Running & Exporting Slides (Slidev)
 
