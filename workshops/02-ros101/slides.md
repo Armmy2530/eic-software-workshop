@@ -10,3 +10,7 @@ transition: slide-left
 mdc: true
 src: ./slides/01-ros2-install.md
 ---
+
+---
+src: ./slides/02-walkie-workflow.md
+---
