@@ -73,8 +73,9 @@ sudo apt install -y ros-jazzy-desktop
 source /opt/ros/jazzy/setup.bash
 ```
 
-<div class="text-xs text-slate-500">
-(Or add <code>source /opt/ros/jazzy/setup.bash</code> to <code>~/.bashrc</code>)
+<div class="text-xs text-slate-500 space-y-1">
+  <div>(Or add <code>source /opt/ros/jazzy/setup.bash</code> to <code>~/.bashrc</code>)</div>
+  <div>Ref: <a href="https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html" target="_blank" style="border-bottom: none;" class="text-sky-600">docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html</a></div>
 </div>
 
 </div>
@@ -129,8 +130,9 @@ docker run -it --rm \
   osrf/ros:jazzy-desktop
 ```
 
-<div class="text-xs text-slate-500">
-Requires X11 forwarding / volume mounts / <code>--gpus</code> flags for GUI &amp; hardware.
+<div class="text-xs text-slate-500 space-y-1">
+  <div>Requires X11 forwarding / volume mounts / <code>--gpus</code> flags for GUI &amp; hardware.</div>
+  <div>Ref: <a href="https://hub.docker.com/r/osrf/ros" target="_blank" style="border-bottom: none;" class="text-sky-600">hub.docker.com/r/osrf/ros</a> · <a href="https://docs.ros.org/en/jazzy/How-To-Guides/Run-2-nodes-in-single-or-separate-docker-containers.html" target="_blank" style="border-bottom: none;" class="text-sky-600">ROS 2 Docker Guide</a></div>
 </div>
 
 </div>
@@ -188,6 +190,10 @@ pixi add ros-jazzy-desktop
 pixi shell
 pixi run ros2 run demo_nodes_cpp talker
 ```
+
+<div class="text-xs text-slate-500">
+Ref: <a href="https://robostack.github.io/GettingStarted.html" target="_blank" style="border-bottom: none;" class="text-sky-600">robostack.github.io/GettingStarted.html</a> · <a href="https://pixi.prefix.dev/latest/" target="_blank" style="border-bottom: none;" class="text-sky-600">pixi.prefix.dev/latest</a>
+</div>
 
 </div>
 <div class="col-span-5 space-y-2.5">

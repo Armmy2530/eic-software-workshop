@@ -18,3 +18,9 @@ After this short segment, attendees can:
   pixi add ros-jazzy-desktop
   pixi shell
   ```
+
+## Official References
+
+- **Native ROS 2 Jazzy (Ubuntu 24.04 Debian packages):** [docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
+- **Docker (`osrf/ros:jazzy-desktop`):** [hub.docker.com/r/osrf/ros](https://hub.docker.com/r/osrf/ros) · [ROS 2 Docker Container Guide](https://docs.ros.org/en/jazzy/How-To-Guides/Run-2-nodes-in-single-or-separate-docker-containers.html)
+- **Pixi + RoboStack:** [robostack.github.io/GettingStarted.html](https://robostack.github.io/GettingStarted.html) · [pixi.prefix.dev/latest](https://pixi.prefix.dev/latest/)
