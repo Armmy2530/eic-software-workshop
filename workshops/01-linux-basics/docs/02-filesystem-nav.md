@@ -1,12 +1,12 @@
 # Segment 2: Intro to Linux, Filesystem & Navigation (14:25 – 14:55)
 
-**Slides:** [../slides/02-filesystem-nav.md](../slides/02-filesystem-nav.md) (10 slides · ~3.0 min/slide including Mini-Drill #1)  
+**Slides:** [../slides/02-filesystem-nav.md](../slides/02-filesystem-nav.md) (11 slides · ~2.7 min/slide including Mini-Drill #1)  
 **Time Budget:** 10m talk · 10m live demo · 10m attendee hands-on
 
 ## Learning Goals
 
 After this segment, attendees can:
-1. Explain the difference between the **Linux kernel**, a **distribution (distro)**, and why the team uses **Ubuntu 24.04 LTS** for Walkie.
+1. Explain the difference between the **Linux kernel**, a **distribution (distro)**, a **Desktop Environment (DE)** (same OS, different UI), and why the team uses **Ubuntu 24.04 LTS** for Walkie.
 2. Read and construct **absolute** (`/home/...`) and **relative** (`./`, `..`, `~`) file paths.
 3. Navigate directories (`pwd`, `ls -la`, `cd`), manage files safely (`mkdir -p`, `touch`, `cp`, `mv`, `rm`), and edit YAML configs with `nano`.
 
