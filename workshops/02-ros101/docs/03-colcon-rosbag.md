@@ -1,6 +1,6 @@
-# ROS 2 Package Structure, `colcon` & `ros2 bag` (Slides 7–13)
+# ROS 2 Package Structure, `colcon` & `ros2 bag` (Slides 7–14)
 
-**Slides:** [../slides/03-colcon-rosbag.md](../slides/03-colcon-rosbag.md) (7 slides · ~16.5 min)
+**Slides:** [../slides/03-colcon-rosbag.md](../slides/03-colcon-rosbag.md) (8 slides · ~19 min)
 
 ## Learning Goals
 
@@ -8,7 +8,7 @@ After this segment, attendees can:
 1. Identify the standard layout of a ROS 2 C++ (`ament_cmake`) vs Python (`ament_python`) package (`package.xml`, `CMakeLists.txt`, `setup.py`, `setup.cfg`, `src/`, `<pkg>/`, `launch/`, `config/`).
 2. Build a ROS 2 workspace cleanly from its root (`~/walkie_ws`) using `colcon build --symlink-install` and `--packages-select`, and overlay it with `source install/setup.bash`.
 3. Explain how `colcon build` scans `src/` for `package.xml`, resolves `<depend>` order, and invokes `cmake` (`ament_cmake`) or Python `setuptools` (`ament_python`).
-4. Register new C++ executables (`CMakeLists.txt` `add_executable` + `install(TARGETS ...)`) and Python nodes (`setup.py` `entry_points['console_scripts']`) so `colcon` builds them and `ros2 run` locates them.
+4. Register new C++ executables (`CMakeLists.txt`), Python nodes (`setup.py`), and hybrid C++ + Python packages (`ament_cmake_python`) so `colcon` builds them and `ros2 run` locates them.
 5. Record targeted topics with `ros2 bag record -o <name> ...`, inspect with `ros2 bag info`, and replay with `ros2 bag play` (`--loop`, `--rate`) or open `.mcap` files directly in Foxglove.
 
 ## ROS 2 Package Structure
@@ -59,6 +59,22 @@ Common shared folders added inside packages: `launch/`, `config/`, `urdf/`.
   },
   ```
   > Format: `'<executable_name> = <python_package>.<module_file>:<function>'`. Keep `setup.cfg` with `install_scripts=$base/lib/<pkg>` so `ros2 run` finds it under `install/<pkg>/lib/<pkg>/`.
+
+- **Hybrid CMake + Python (`ament_cmake_python` in `package.xml` + `CMakeLists.txt`):**
+  ```xml
+  <!-- package.xml (build_type stays ament_cmake) -->
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  ```
+  ```cmake
+  find_package(ament_cmake_python REQUIRED)
+  ament_python_install_package(${PROJECT_NAME})
+
+  install(PROGRAMS
+    scripts/talker_node.py
+    DESTINATION lib/${PROJECT_NAME})
+  ```
+  > Python scripts installed via `install(PROGRAMS ...)` must begin with `#!/usr/bin/env python3` and have executable permission (`chmod +x`). Keep custom `.msg`/`.srv` interfaces in a separate package.
+  > **Ref:** [Using `ament_cmake_python` (Jazzy)](https://docs.ros.org/en/jazzy/How-To-Guides/Ament-CMake-Python-Documentation.html)
 
 ## Verified Commands & References
 

@@ -236,6 +236,73 @@ Refs: <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries
 layout: default
 ---
 
+# Hybrid Method: Python Inside a CMake Package
+
+Want **C++ &amp; Python** in one package (no `setup.py`)? Use **`ament_cmake_python`** inside `CMakeLists.txt`!
+
+<div class="grid grid-cols-12 gap-5 items-start mt-4">
+<div class="col-span-6 space-y-2.5">
+
+<div class="text-xs font-bold text-slate-700">1. Add to <code>package.xml</code> + <code>CMakeLists.txt</code></div>
+
+```xml
+<!-- package.xml (build_type stays ament_cmake) -->
+<buildtool_depend>ament_cmake_python</buildtool_depend>
+```
+
+```cmake
+# CMakeLists.txt
+find_package(ament_cmake_python REQUIRED)
+
+# Install importable module folder (<pkg>/):
+ament_python_install_package(${PROJECT_NAME})
+
+# Install runnable .py nodes for `ros2 run`:
+install(PROGRAMS
+  scripts/talker_node.py
+  DESTINATION lib/${PROJECT_NAME})
+```
+
+</div>
+<div class="col-span-6 space-y-2.5 text-xs">
+
+<div class="p-3 rounded-xl border border-slate-300 bg-slate-50 font-mono space-y-0.5 leading-snug">
+  <div class="font-bold text-slate-900">walkie_hybrid/</div>
+  <div class="pl-3 text-amber-700">├── package.xml <span class="text-slate-500 font-sans">← + <code>ament_cmake_python</code></span></div>
+  <div class="pl-3 text-indigo-700">├── CMakeLists.txt <span class="text-slate-500 font-sans">← C++ + Python rules</span></div>
+  <div class="pl-3 text-slate-600">├── src/cpp_node.cpp <span class="text-slate-400 font-sans">← C++ node</span></div>
+  <div class="pl-3 text-emerald-700">├── walkie_hybrid/ <span class="text-slate-400 font-sans">← Python module</span></div>
+  <div class="pl-3 text-emerald-700 font-semibold">└── scripts/talker_node.py <span class="text-slate-500 font-sans font-normal">← Python node</span></div>
+</div>
+
+<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 leading-snug">
+  <b>Must-do for <code>.py</code> nodes:</b> Add <code>#!/usr/bin/env python3</code> at line 1 and run <code>chmod +x scripts/talker_node.py</code> so <code>ros2 run</code> can execute it.
+</div>
+
+<div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30 leading-snug">
+  <b>Tip:</b> Keep custom <code>.msg</code>/<code>.srv</code> interfaces in their own package rather than mixing with Python install.
+</div>
+
+<div class="text-slate-500">
+Ref: <a href="https://docs.ros.org/en/jazzy/How-To-Guides/Ament-CMake-Python-Documentation.html" target="_blank" style="border-bottom: none;" class="text-sky-600">docs.ros.org — ament_cmake_python (Jazzy)</a>
+</div>
+
+</div>
+</div>
+
+<!--
+[Timing: ~2.5m]
+นอกจากแยกแพ็กเกจ C++ (ament_cmake) กับ Python (ament_python) แล้ว ยังมีอีกวิธีที่ทีมหุ่นยนต์ชอบใช้มากคือ "วิธีลูกผสม" ด้วย ament_cmake_python ครับ
+ข้อดีคือเราไม่ต้องมี setup.py เลย ใช้ CMakeLists.txt จัดการทั้งโค้ด C++, โค้ด Python, ไฟล์ launch และ config ในแพ็กเกจเดียวกัน:
+1. ใน package.xml เพิ่ม <buildtool_depend>ament_cmake_python</buildtool_depend>
+2. ใน CMakeLists.txt ใช้ ament_python_install_package() สำหรับ library Python และใช้ install(PROGRAMS ... DESTINATION lib/${PROJECT_NAME}) สำหรับไฟล์ node .py
+ข้อควรจำ: ไฟล์ .py ที่ลงทะเบียนผ่าน install(PROGRAMS) ต้องมี #!/usr/bin/env python3 ที่บรรทัดแรก และสั่ง chmod +x ด้วยนะครับไม่งั้น ros2 run จะรันไม่ได้
+-->
+
+---
+layout: default
+---
+
 # Everyday `colcon` Commands & Flags
 
 <div class="grid grid-cols-12 gap-8 items-start mt-5">
