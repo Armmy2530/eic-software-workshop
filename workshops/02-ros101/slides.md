@@ -18,3 +18,7 @@ src: ./slides/02-walkie-workflow.md
 ---
 src: ./slides/03-colcon-rosbag.md
 ---
+
+---
+src: ./slides/04-walkie-gugugaga.md
+---

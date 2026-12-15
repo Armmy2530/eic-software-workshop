@@ -16,5 +16,5 @@ Introduction to ROS 2 Jazzy, Walkie's `pixi + RoboStack` workflow, core architec
 
 ## Materials
 
-- Slides: [slides.md](slides.md) · [01-ros2-install.md](slides/01-ros2-install.md) · [02-walkie-workflow.md](slides/02-walkie-workflow.md) · [03-colcon-rosbag.md](slides/03-colcon-rosbag.md)
-- Docs: [01-ros2-install.md](docs/01-ros2-install.md) · [02-walkie-workflow.md](docs/02-walkie-workflow.md) · [03-colcon-rosbag.md](docs/03-colcon-rosbag.md)
+- Slides: [slides.md](slides.md) · [01-ros2-install.md](slides/01-ros2-install.md) · [02-walkie-workflow.md](slides/02-walkie-workflow.md) · [03-colcon-rosbag.md](slides/03-colcon-rosbag.md) · [04-walkie-gugugaga.md](slides/04-walkie-gugugaga.md)
+- Docs: [01-ros2-install.md](docs/01-ros2-install.md) · [02-walkie-workflow.md](docs/02-walkie-workflow.md) · [03-colcon-rosbag.md](docs/03-colcon-rosbag.md) · [04-walkie-gugugaga.md](docs/04-walkie-gugugaga.md)
