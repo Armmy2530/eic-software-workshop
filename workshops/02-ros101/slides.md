@@ -14,3 +14,7 @@ src: ./slides/01-ros2-install.md
 ---
 src: ./slides/02-walkie-workflow.md
 ---
+
+---
+src: ./slides/03-colcon-rosbag.md
+---
