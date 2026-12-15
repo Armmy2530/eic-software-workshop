@@ -2,6 +2,74 @@
 layout: default
 ---
 
+# ROS 2 Project &amp; Package Structure
+
+Every ROS 2 project organizes code into modular **packages** inside **`src/`** — written in **C++** or **Python**.
+
+<div class="grid grid-cols-12 gap-5 items-start mt-4">
+<div class="col-span-6 space-y-3">
+
+<div class="p-3 rounded-xl border border-indigo-500/30 bg-indigo-50/60 font-mono text-xs space-y-0.5 leading-snug">
+  <div class="font-bold text-indigo-800 font-sans text-xs mb-1">C++ Package (<code>ament_cmake</code>)</div>
+  <div class="text-slate-900 font-semibold">walkie_cpp/</div>
+  <div class="pl-3 text-amber-700 font-semibold">├── package.xml <span class="text-slate-500 font-sans font-normal">← Metadata, deps &amp; build type</span></div>
+  <div class="pl-3 text-indigo-700 font-semibold">├── CMakeLists.txt <span class="text-slate-500 font-sans font-normal">← C++ compile &amp; install rules</span></div>
+  <div class="pl-3 text-slate-700">├── include/walkie_cpp/ <span class="text-slate-400 font-sans">← Headers (<code>.hpp</code>)</span></div>
+  <div class="pl-3 text-slate-700">└── src/ <span class="text-slate-400 font-sans">← C++ node files (<code>.cpp</code>)</span></div>
+</div>
+
+<div class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-50/60 font-mono text-xs space-y-0.5 leading-snug">
+  <div class="font-bold text-emerald-800 font-sans text-xs mb-1">Python Package (<code>ament_python</code>)</div>
+  <div class="text-slate-900 font-semibold">walkie_py/</div>
+  <div class="pl-3 text-amber-700 font-semibold">├── package.xml <span class="text-slate-500 font-sans font-normal">← Metadata, deps &amp; build type</span></div>
+  <div class="pl-3 text-emerald-700 font-semibold">├── setup.py &amp; setup.cfg <span class="text-slate-500 font-sans font-normal">← Node entry points &amp; paths</span></div>
+  <div class="pl-3 text-slate-600">├── resource/walkie_py <span class="text-slate-400 font-sans">← Ament package marker</span></div>
+  <div class="pl-3 text-slate-700">└── walkie_py/ <span class="text-slate-400 font-sans">← <code>__init__.py</code> + nodes (<code>.py</code>)</span></div>
+</div>
+
+</div>
+<div class="col-span-6 space-y-2.5 text-xs">
+
+<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+  <b><code>package.xml</code> — The Package Manifest</b><br />
+  Defines package name, dependencies (<code>&lt;depend&gt;rclcpp&lt;/depend&gt;</code>), and <code>&lt;build_type&gt;</code>. Required in every package.
+</div>
+
+<div class="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30">
+  <b><code>CMakeLists.txt</code> — C++ Build Recipe</b><br />
+  Declares libraries/executables to compile and tells ROS 2 where to install binaries &amp; folders.
+</div>
+
+<div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+  <b><code>setup.py</code> &amp; <code>setup.cfg</code> — Python Packaging</b><br />
+  Registers runnable Python node commands (<code>console_scripts</code>) and data files like launch scripts.
+</div>
+
+<div class="p-2.5 rounded-lg bg-slate-100 border border-slate-300">
+  <b>Shared Robot Folders:</b> Packages also commonly hold <code>launch/</code>, <code>config/</code> (YAML), and <code>urdf/</code> at their root.
+</div>
+
+<div class="text-slate-500">
+Ref: <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html" target="_blank" style="border-bottom: none;" class="text-sky-600">docs.ros.org — Creating a package (Jazzy)</a>
+</div>
+
+</div>
+</div>
+
+<!--
+[Timing: ~2.5m]
+ก่อนจะไปสั่ง build เรามาดูโครงสร้างไฟล์ของโปรเจกต์ ROS 2 ก่อนครับ
+ในโฟลเดอร์ src/ ของ workspace โค้ดหุ่นยนต์จะถูกแบ่งเป็น package ย่อยๆ ซึ่งมี 2 แบบหลักคือ C++ (ament_cmake) และ Python (ament_python)
+ไฟล์หัวใจที่ต้องมีเหมือนกันทุกแพ็กเกจคือ:
+1. package.xml: บอกชื่อแพ็กเกจ, dependencies (เช่น rclcpp/rclpy) และบอกว่าแพ็กเกจนี้ build แบบ CMake หรือ Python
+2. CMakeLists.txt (สำหรับ C++) หรือ setup.py + setup.cfg (สำหรับ Python): ใช้บอกวิธี build และลงทะเบียนไฟล์ node/launch/config ของเราครับ
+นอกจากนี้ในแพ็กเกจหุ่นยนต์เรามักจะมีโฟลเดอร์ launch/, config/, urdf/ เพิ่มเข้ามาด้วยครับ
+-->
+
+---
+layout: default
+---
+
 # `colcon`: Building Your ROS 2 Workspace
 
 **`colcon`** compiles all ROS 2 packages in `src/` and creates an `install/` overlay you can `source`.

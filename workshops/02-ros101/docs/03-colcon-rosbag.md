@@ -1,14 +1,33 @@
-# `colcon` & `ros2 bag` (Slides 7–12)
+# ROS 2 Package Structure, `colcon` & `ros2 bag` (Slides 7–13)
 
-**Slides:** [../slides/03-colcon-rosbag.md](../slides/03-colcon-rosbag.md) (6 slides · ~14 min)
+**Slides:** [../slides/03-colcon-rosbag.md](../slides/03-colcon-rosbag.md) (7 slides · ~16.5 min)
 
 ## Learning Goals
 
 After this segment, attendees can:
-1. Build a ROS 2 workspace cleanly from its root (`~/walkie_ws`) using `colcon build --symlink-install` and `--packages-select`, and overlay it with `source install/setup.bash`.
-2. Explain how `colcon build` scans `src/` for `package.xml`, resolves `<depend>` order, and invokes `cmake` (`ament_cmake`) or Python `setuptools` (`ament_python`).
-3. Register new C++ executables (`CMakeLists.txt` `add_executable` + `install(TARGETS ...)`) and Python nodes (`setup.py` `entry_points['console_scripts']`) so `colcon` builds them and `ros2 run` locates them.
-4. Record targeted topics with `ros2 bag record -o <name> ...`, inspect with `ros2 bag info`, and replay with `ros2 bag play` (`--loop`, `--rate`) or open `.mcap` files directly in Foxglove.
+1. Identify the standard layout of a ROS 2 C++ (`ament_cmake`) vs Python (`ament_python`) package (`package.xml`, `CMakeLists.txt`, `setup.py`, `setup.cfg`, `src/`, `<pkg>/`, `launch/`, `config/`).
+2. Build a ROS 2 workspace cleanly from its root (`~/walkie_ws`) using `colcon build --symlink-install` and `--packages-select`, and overlay it with `source install/setup.bash`.
+3. Explain how `colcon build` scans `src/` for `package.xml`, resolves `<depend>` order, and invokes `cmake` (`ament_cmake`) or Python `setuptools` (`ament_python`).
+4. Register new C++ executables (`CMakeLists.txt` `add_executable` + `install(TARGETS ...)`) and Python nodes (`setup.py` `entry_points['console_scripts']`) so `colcon` builds them and `ros2 run` locates them.
+5. Record targeted topics with `ros2 bag record -o <name> ...`, inspect with `ros2 bag info`, and replay with `ros2 bag play` (`--loop`, `--rate`) or open `.mcap` files directly in Foxglove.
+
+## ROS 2 Package Structure
+
+```text
+walkie_cpp/ (ament_cmake)             walkie_py/ (ament_python)
+├── package.xml                       ├── package.xml
+├── CMakeLists.txt                    ├── setup.py & setup.cfg
+├── include/walkie_cpp/               ├── resource/walkie_py
+└── src/                              └── walkie_py/
+                                          └── __init__.py
+```
+
+Common shared folders added inside packages: `launch/`, `config/`, `urdf/`.
+
+- **`package.xml`**: Declares package metadata, dependencies (`<depend>`), and `<export><build_type>`.
+- **`CMakeLists.txt`** (`ament_cmake`): Build & install instructions for C++ targets and assets.
+- **`setup.py` & `setup.cfg`** (`ament_python`): Declares Python `console_scripts` entry points, `data_files`, and script install paths.
+- **Ref:** [Creating a package (Jazzy)](https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html)
 
 ## How `colcon build` Works Per Package
 
