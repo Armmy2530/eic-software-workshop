@@ -44,6 +44,130 @@ layout: default
 layout: default
 ---
 
+# How `colcon build` Builds Each Package
+
+`colcon` scans **`src/`** for `package.xml` files, resolves dependencies, and picks the build tool per package.
+
+<div class="grid grid-cols-3 gap-3 mt-3 text-xs">
+<div class="p-2.5 rounded-lg bg-slate-100 border border-slate-300">
+  <b>1. Discover &amp; Sort</b><br />
+  Finds every <code>package.xml</code> in <code>src/</code> and reads <code>&lt;depend&gt;</code> tags for build order.
+</div>
+<div class="p-2.5 rounded-lg bg-slate-100 border border-slate-300">
+  <b>2. Check <code>&lt;build_type&gt;</code></b><br />
+  Reads <code>&lt;export&gt;&lt;build_type&gt;</code> to run CMake or Python setuptools.
+</div>
+<div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30">
+  <b>3. Install Overlay</b><br />
+  Outputs to <code>install/&lt;pkg&gt;/</code> so <code>ros2 run</code> works after <code>source</code>.
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-5 mt-3.5">
+
+<div class="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-500/5 space-y-2">
+  <div class="text-sm font-bold text-indigo-700">C++ Package (<code>ament_cmake</code>) · <b>CMake</b></div>
+
+```xml
+<!-- package.xml -->
+<export>
+  <build_type>ament_cmake</build_type>
+</export>
+```
+
+  <div class="text-xs text-slate-700 leading-snug">
+    Reads <b><code>CMakeLists.txt</code></b> → compiles C++ in <code>build/&lt;pkg&gt;/</code> → installs binary to <code>install/&lt;pkg&gt;/lib/&lt;pkg&gt;/</code>.
+  </div>
+</div>
+
+<div class="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2">
+  <div class="text-sm font-bold text-emerald-700">Python Package (<code>ament_python</code>) · <b>setuptools</b></div>
+
+```xml
+<!-- package.xml -->
+<export>
+  <build_type>ament_python</build_type>
+</export>
+```
+
+  <div class="text-xs text-slate-700 leading-snug">
+    Reads <b><code>setup.py</code></b> &amp; <code>setup.cfg</code> → creates entry scripts in <code>install/&lt;pkg&gt;/lib/&lt;pkg&gt;/</code>.
+  </div>
+</div>
+
+</div>
+
+<!--
+[Timing: ~2.5m]
+เวลาเรารัน colcon build มันไม่ได้ compile มั่วๆ นะครับ แต่มันจะเข้าไปสแกนหาไฟล์ package.xml ในทุกโฟลเดอร์ย่อยของ src/
+จากนั้นจะอ่าน tag <depend> เพื่อเรียงลำดับว่าแพ็กเกจไหนต้อง build ก่อนหลัง แล้วดู <build_type> ใน package.xml ว่าเป็น ament_cmake (ภาษา C++ ที่ใช้ CMakeLists.txt) หรือ ament_python (ภาษา Python ที่ใช้ setup.py)
+สุดท้ายถึงจะนำไฟล์ที่สร้างเสร็จไปวางใน install/<pkg>/lib/<pkg>/ เพื่อให้คำสั่ง ros2 run เรียกใช้งานได้ครับ
+-->
+
+---
+layout: default
+---
+
+# Registering Nodes: `CMakeLists.txt` vs `setup.py`
+
+A `.cpp` or `.py` file alone isn't enough — declare &amp; install it so **`colcon`** builds it and **`ros2 run`** finds it!
+
+<div class="grid grid-cols-12 gap-6 items-start mt-4">
+<div class="col-span-6 space-y-2.5">
+
+<div class="text-xs font-bold text-indigo-700">C++ — <code>CMakeLists.txt</code> (<code>ament_cmake</code>)</div>
+
+```cmake
+add_executable(talker src/talker.cpp)
+ament_target_dependencies(talker rclcpp std_msgs)
+
+# Required so `ros2 run <pkg> talker` finds it:
+install(TARGETS
+  talker
+  DESTINATION lib/${PROJECT_NAME})
+```
+
+<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs leading-snug">
+  <b>Common trap:</b> Forgetting <code>install(TARGETS ...)</code> compiles fine into <code>build/</code>, but <code>ros2 run</code> says <i>No executable found</i>!
+</div>
+
+</div>
+<div class="col-span-6 space-y-2.5">
+
+<div class="text-xs font-bold text-emerald-700">Python — <code>setup.py</code> (<code>ament_python</code>)</div>
+
+```python
+entry_points={
+    'console_scripts': [
+        'talker = walkie_pkg.talker_node:main',
+    ],
+},
+```
+
+<div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-xs leading-snug">
+  <b>Syntax:</b> <code>'&lt;node_exe&gt; = &lt;pkg_dir&gt;.&lt;file&gt;:main'</code><br />
+  Keep <code>setup.cfg</code> pointing <code>install_scripts=$base/lib/&lt;pkg&gt;</code> so <code>ros2 run &lt;pkg&gt; talker</code> locates it.
+</div>
+
+<div class="text-xs text-slate-500">
+Refs: <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html" target="_blank" style="border-bottom: none;" class="text-sky-600">C++ Node Docs</a> · <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html" target="_blank" style="border-bottom: none;" class="text-sky-600">Python Node Docs</a> (Jazzy)
+</div>
+
+</div>
+</div>
+
+<!--
+[Timing: ~3m]
+จุดที่มือใหม่ติดบ่อยที่สุดคือ: เขียนไฟล์ .cpp หรือ .py เสร็จแล้วรัน colcon build ผ่าน แต่พอสั่ง ros2 run แล้วขึ้น No executable found!
+เหตุผลคือเรายังไม่ได้ "ลงทะเบียน" ไฟล์นั้นให้ colcon รู้จักครับ:
+- ฝั่ง C++ (CMakeLists.txt): ต้องมี add_executable() เพื่อบอกให้ compile และต้องมี install(TARGETS ... DESTINATION lib/${PROJECT_NAME}) เพื่อก๊อปไฟล์รันไปใส่โฟลเดอร์ install/ ให้ ros2 run หาเจอ
+- ฝั่ง Python (setup.py): ต้องเพิ่มชื่อคำสั่งใน entry_points -> console_scripts รูปแบบ 'ชื่อคำสั่ง = ชื่อโฟลเดอร์แพ็กเกจ.ชื่อไฟล์:main' ครับ
+-->
+
+---
+layout: default
+---
+
 # Everyday `colcon` Commands & Flags
 
 <div class="grid grid-cols-12 gap-8 items-start mt-5">
